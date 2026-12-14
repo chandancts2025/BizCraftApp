@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Primary Landing Page -->
+  <url>
+    <loc>https://bizcraftsolutions.com/</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.00</priority>
+  </url>
+
+  <!-- 5 Turnkey Products Catalog -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#products</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- Product 1: BillEase Pro Retail POS -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#simulators?app=BILLEASE</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Product 2: ShreeJewellers ERP Bullion & HUID -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#simulators?app=SHREEJEWEL</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Product 3: MobileHub Pro IMEI & Service Desk -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#simulators?app=MOBILEHUB</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Product 4: EduManage Pro School ERP -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#simulators?app=EDUMANAGE</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Product 5: PharmaShop Pharmacy & Salt Finder -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#simulators?app=PHARMASHOP</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Custom Cost & Quotation Calculator -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#quote</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- AI Technical & Business Solution Advisor -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#ai-consultant</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- Lead Technical Architect Profile - Chandan Kr Mandal -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#architect</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Frequently Asked Questions (FAQ) & Schema Knowledge Base -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#faq</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Contact & Request Demo Consultation -->
+  <url>
+    <loc>https://bizcraftsolutions.com/#contact</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+</urlset>

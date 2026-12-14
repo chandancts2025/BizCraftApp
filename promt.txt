@@ -1,0 +1,38 @@
+Act as a Principal Enterprise Full-Stack Solution Architect. Design and build a commercial-grade Web Showcase, Interactive Demo Center, AI Consultant, and Client Acquisition Platform named "BizCraft Solutions" for Chandan Kr Mandal (Senior Associate Projects / Technical Lead at Cognizant with 11+ years of experience in .NET Core, Angular, C#, and SQL Server).
+
+The platform must showcase 5 production-grade business applications for prospective clients, retail merchants, jewelry showroom owners, mobile service centers, educational institutions, and pharmacies:
+1. BillEase Pro: Universal Retail & Supermarket POS Billing, barcode scanning, fast keyboard billing (F2/F4/F8), 58mm/80mm thermal receipts, and GST tax invoicing.
+2. ShreeJewellers ERP: Luxury jewelry & bullion management, daily 24K/22K/18K gold and silver rate ticker, gross/net weight calculation, stone weight deduction, wastage %, making charge calculator, mandatory 6-digit BIS HUID hallmarking generator, and old gold exchange valuation.
+3. MobileHub Pro: Smartphone retail showroom and service center ERP, dual-IMEI barcode tracking, warranty management, and 5-stage technician repair job-sheet workflow (Inward -> Diagnosed -> In-Repair -> QA Passed -> Ready for Handover) with automated customer WhatsApp alerts.
+4. EduManage Pro: School, college & coaching institute ERP, student 360 admission CRM, flexible installment fee collection with printable receipts, RFID/biometric attendance alerts, and CBSE/ICSE exam report cards.
+5. PharmaShop: Pharmacy and healthcare retail ERP, batch & shelf expiry color warnings (Safe, Near Expiry <45d, Expired Blocked), generic molecule & salt substitute matching engine (e.g. Paracetamol 650mg alternatives), and Schedule H/H1 narcotic compliance registers.
+
+Key Platform Modules:
+- Hands-on Live Simulators: Fully working interactive browser simulators for all 5 applications where users can calculate jewelry rates, scan barcodes, tender POS receipts, progress repair tickets, generate student fee slips, and test salt substitutes.
+- AI-Enabled Business Solution Consultant: Virtual conversational advisor trained on retail, jewelry, mobile, coaching, pharmacy, and custom enterprise software engineering. Includes interactive question chips and 1-click WhatsApp quote handoff.
+- Custom Requirement & Instant Quote Builder: 4-step wizard to configure base software, deployment topology (Cloud SaaS, On-Premise Windows/IIS, Hybrid, Mobile App), scale counters/branches, and modular add-ons with real-time budget range and timeline estimation.
+- Lead Management Engine: Contact form with instant validation, browser localStorage persistence, RESTful API sync, and 1-click CSV export.
+- Senior Architect Credibility Hub: Highlighting Chandan Kr Mandal's 11+ years at Cognizant, MCA (Bangalore University), BCA (WBUT), Newtown Kolkata address, mobile (+91 9851632391), email (chandankr.mandal87@gmail.com), and verified LinkedIn profile.
+- Technical Architecture: Latest Angular 20 Standalone Component Architecture with Angular Signals and Reactive Forms on the frontend, and ASP.NET Core 8 Web API + MS SQL Server 2022 on the backend.
+
+
+======
+
+C:\Dev\BizCraftApp\
+├── README.md                          # Quick start and documentation
+├── database\
+│   └── BizShowcaseDb.sql              # Complete MS SQL Server schema & seed data
+├── backend\
+│   ├── BizCraft.Api.csproj            # ASP.NET Core 8 Web API
+│   ├── Program.cs                     # RESTful endpoints, Swagger & CORS
+│   ├── appsettings.json               # Config & Consultant profile metadata
+│   └── Models\ApplicationModels.cs    # DTOs for products, quotes & inquiries
+└── frontend\
+    ├── src\app\
+    │   ├── app.ts                     # Angular 20 Standalone component & state signals
+    │   ├── app.html                   # Complete responsive showcase & demo UI
+    │   ├── app.css                    # Scoped styling, receipt monospace & glassmorphism
+    │   ├── models\biz.models.ts       # TypeScript interfaces
+    │   └── services\biz.service.ts    # Product catalog, AI logic & CSV lead export
+    ├── angular.json                   # Production build & font optimizations
+    └── package.json                   # Angular 20 dependencies

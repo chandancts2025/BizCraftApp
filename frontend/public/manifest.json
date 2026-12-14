@@ -1,0 +1,18 @@
+{
+  "name": "BizCraft Solutions — Custom Business Applications & ERP",
+  "short_name": "BizCraft",
+  "description": "Turnkey commercial enterprise applications: BillEase Pro, ShreeJewellers ERP, MobileHub Pro, EduManage Pro, PharmaShop. Custom engineering by Chandan Kr Mandal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities"]
+}

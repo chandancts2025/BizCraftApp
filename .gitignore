@@ -1,0 +1,22 @@
+# .NET Core Build & Local Runtime Artifacts
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+backend/appsettings.Local.json
+backend/appsettings.Development.json
+backend/appsettings.Production.json
+backend/App_Data/bizcraft_store.json
+
+# Node / Angular
+**/node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-error.log*
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

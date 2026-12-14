@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /public/
+Allow: /#products
+Allow: /#simulators
+Allow: /#quote
+Allow: /#ai-consultant
+Allow: /#architect
+Allow: /#faq
+Allow: /#contact
+
+# Host & Sitemap specification
+Host: https://bizcraftsolutions.com
+Sitemap: https://bizcraftsolutions.com/sitemap.xml
