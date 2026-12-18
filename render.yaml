@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bizcraft-api
+    name: bizcraft-solutions-api
     runtime: docker
     plan: free
     region: oregon

@@ -12,7 +12,8 @@ export class BizService {
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   readonly apiUrl = this.isLocalHost
     ? 'http://localhost:5088/api/v1'
-    : 'https://bizcraft-api.onrender.com/api/v1';
+    : 'https://bizcraft-solutions-api.onrender.com/api/v1';
+  readonly backendStatus = signal<'checking' | 'online' | 'offline'>('checking');
 
   // Flagship Software Catalog
   readonly products = signal<SoftwareProduct[]>([
@@ -274,7 +275,15 @@ export class BizService {
 
   constructor() {
     this.loadFromStorage();
+    this.checkApiHealth();
     this.syncFromBackendApi();
+  }
+
+  private checkApiHealth(): void {
+    this.http.get(`${this.apiUrl}/health`).subscribe({
+      next: () => this.backendStatus.set('online'),
+      error: () => this.backendStatus.set('offline')
+    });
   }
 
   private loadFromStorage(): void {
