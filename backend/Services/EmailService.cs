@@ -1,6 +1,7 @@
 namespace BizCraft.Api.Services;
 
 using System.Net;
+using System.Net.Http.Json;
 using System.Net.Mail;
 using Microsoft.Extensions.Options;
 using BizCraft.Api.Models;
@@ -9,6 +10,7 @@ public class EmailService : IEmailService
 {
     private readonly SmtpSettings _settings;
     private readonly ILogger<EmailService> _logger;
+    private static readonly HttpClient _httpClient = new();
 
     public EmailService(IOptions<SmtpSettings> settings, ILogger<EmailService> logger)
     {
@@ -28,6 +30,44 @@ public class EmailService : IEmailService
         {
             _logger.LogInformation("[DEV MODE] Email to {To}: Subject: {Subject}\nBody: {Body}", toEmail, subject, htmlBody);
             return true;
+        }
+
+        // Optional HTTPS email transport (Resend API over port 443) for Render Free Tier where SMTP ports are blocked
+        var resendKey = Environment.GetEnvironmentVariable("RESEND_API_KEY");
+        if (!string.IsNullOrWhiteSpace(resendKey))
+        {
+            try
+            {
+                var resendFrom = Environment.GetEnvironmentVariable("RESEND_FROM_EMAIL") ?? "BizCraft Solutions <onboarding@resend.dev>";
+                using var req = new HttpRequestMessage(HttpMethod.Post, "https://api.resend.com/emails");
+                req.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", resendKey);
+                req.Content = JsonContent.Create(new
+                {
+                    from = resendFrom,
+                    to = new[] { toEmail },
+                    subject,
+                    html = htmlBody,
+                    reply_to = (!string.IsNullOrWhiteSpace(replyTo) && replyTo.Contains('@')) ? replyTo : null
+                });
+                var resp = await _httpClient.SendAsync(req);
+                if (resp.IsSuccessStatusCode)
+                {
+                    _logger.LogInformation("Successfully sent email via Resend HTTPS API to {To}", toEmail);
+                    return true;
+                }
+                var errText = await resp.Content.ReadAsStringAsync();
+                _logger.LogWarning("Resend API returned {Status}: {Error}", resp.StatusCode, errText);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Resend API dispatch error; falling back to SMTP.");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(_settings.Password))
+        {
+            _logger.LogWarning("SMTP Password is not configured. Skipping SMTP dispatch to {To}.", toEmail);
+            return false;
         }
 
         try

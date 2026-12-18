@@ -40,6 +40,14 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = "swagger";
 });
 
+app.MapGet("/", () => Results.Ok(new
+{
+    Service = "BizCraft Solutions API",
+    Status = "Running",
+    Swagger = "/swagger",
+    Health = "/api/v1/health"
+}));
+
 // Zero-Database Persistence: In-Memory + Local JSON File (App_Data/bizcraft_store.json)
 var storeLock = new object();
 var storeDir = Path.Combine(app.Environment.ContentRootPath, "App_Data");

@@ -7,10 +7,12 @@ import { SoftwareProduct, ClientInquiry, QuoteConfiguration, ChatMessage } from 
 })
 export class BizService {
   private readonly http = inject(HttpClient);
-  readonly apiUrl = 'http://localhost:5088/api/v1';
-  private readonly isLocalBackendEnabled =
+  private readonly isLocalHost =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  readonly apiUrl = this.isLocalHost
+    ? 'http://localhost:5088/api/v1'
+    : 'https://bizcraft-api.onrender.com/api/v1';
 
   // Flagship Software Catalog
   readonly products = signal<SoftwareProduct[]>([
@@ -292,7 +294,6 @@ export class BizService {
   }
 
   private syncFromBackendApi(): void {
-    if (!this.isLocalBackendEnabled) return;
     this.http.get<any[]>(`${this.apiUrl}/inquiries`).subscribe({
       next: (apiList) => {
         if (!Array.isArray(apiList) || apiList.length === 0) return;
@@ -373,12 +374,10 @@ export class BizService {
       localStorage.setItem('bizcraft_inquiries', JSON.stringify(updated));
     } catch (e) {}
 
-    if (this.isLocalBackendEnabled) {
-      this.http.post(`${this.apiUrl}/inquiries`, { ...inquiry, id: newInquiry.id }).subscribe({
-        next: () => console.log('Inquiry synced with BizCraft Zero-DB JSON Backend'),
-        error: () => console.log('Inquiry saved in browser localStorage (Backend offline mode)')
-      });
-    }
+    this.http.post(`${this.apiUrl}/inquiries`, { ...inquiry, id: newInquiry.id }).subscribe({
+      next: () => console.log('Inquiry synced with BizCraft Backend API'),
+      error: () => console.log('Inquiry saved in browser localStorage (Backend offline mode)')
+    });
 
     return newInquiry;
   }
@@ -387,18 +386,14 @@ export class BizService {
     const updated = this.inquiries().filter(i => i.id !== id);
     this.inquiries.set(updated);
     try { localStorage.setItem('bizcraft_inquiries', JSON.stringify(updated)); } catch {}
-    if (this.isLocalBackendEnabled) {
-      this.http.delete(`${this.apiUrl}/inquiries/${encodeURIComponent(id)}`).subscribe({ error: () => {} });
-    }
+    this.http.delete(`${this.apiUrl}/inquiries/${encodeURIComponent(id)}`).subscribe({ error: () => {} });
   }
 
   deleteQuote(refNo: string): void {
     const updated = this.quotes().filter(q => q.referenceNumber !== refNo);
     this.quotes.set(updated);
     try { localStorage.setItem('bizcraft_quotes', JSON.stringify(updated)); } catch {}
-    if (this.isLocalBackendEnabled) {
-      this.http.delete(`${this.apiUrl}/quotes/${encodeURIComponent(refNo)}`).subscribe({ error: () => {} });
-    }
+    this.http.delete(`${this.apiUrl}/quotes/${encodeURIComponent(refNo)}`).subscribe({ error: () => {} });
   }
 
   // Calculate & Save Custom Quote (Full TCO: App + Scale + Pages + Custom + Hosting/Domain + AMC)
@@ -448,29 +443,27 @@ export class BizService {
       localStorage.setItem('bizcraft_quotes', JSON.stringify(updated));
     } catch (e) {}
 
-    // Async sync to BizCraft backend API when running locally
-    if (this.isLocalBackendEnabled) {
-      this.http.post<any>(`${this.apiUrl}/quote/calculate`, {
-        clientName: config.clientName,
-        businessName: config.businessName,
-        mobile: config.mobile,
-        email: config.email,
-        baseAppCode: config.baseAppCode,
-        deploymentType: config.deploymentType,
-        estimatedCounters: config.counters,
-        estimatedBranches: config.branches,
-        extraStaticPages: config.extraStaticPages,
-        extraDynamicPages: config.extraDynamicPages,
-        customizationTier: config.customizationTier,
-        includeHostingAndDomain: config.includeHostingDomain,
-        maintenancePlan: config.maintenancePlan,
-        selectedAddons: config.selectedAddons,
-        notes: config.notes
-      }).subscribe({
-        next: (res) => console.log('Quote synced to BizCraft backend API:', res.referenceNumber),
-        error: () => console.log('Quote calculated & stored locally')
-      });
-    }
+    // Async sync to BizCraft backend API
+    this.http.post<any>(`${this.apiUrl}/quote/calculate`, {
+      clientName: config.clientName,
+      businessName: config.businessName,
+      mobile: config.mobile,
+      email: config.email,
+      baseAppCode: config.baseAppCode,
+      deploymentType: config.deploymentType,
+      estimatedCounters: config.counters,
+      estimatedBranches: config.branches,
+      extraStaticPages: config.extraStaticPages,
+      extraDynamicPages: config.extraDynamicPages,
+      customizationTier: config.customizationTier,
+      includeHostingAndDomain: config.includeHostingDomain,
+      maintenancePlan: config.maintenancePlan,
+      selectedAddons: config.selectedAddons,
+      notes: config.notes
+    }).subscribe({
+      next: (res) => console.log('Quote synced to BizCraft backend API:', res.referenceNumber),
+      error: () => console.log('Quote calculated & stored locally')
+    });
 
     return quote;
   }
@@ -488,15 +481,6 @@ export class BizService {
 
     this.chatMessages.set([...this.chatMessages(), userMsg]);
     this.isAiThinking.set(true);
-
-    if (!this.isLocalBackendEnabled) {
-      setTimeout(() => {
-        const response = this.generateAIResponse(userText);
-        this.chatMessages.set([...this.chatMessages(), response]);
-        this.isAiThinking.set(false);
-      }, 300);
-      return;
-    }
 
     this.http.post<any>(`${this.apiUrl}/ai-consultant`, { userMessage: userText }).subscribe({
       next: (res) => {

@@ -1,0 +1,8 @@
+bin/
+obj/
+App_Data/bizcraft_store.json
+appsettings.Local.json
+appsettings.Development.json
+appsettings.Production.json
+*.user
+*.log
