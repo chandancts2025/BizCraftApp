@@ -1,5 +1,10 @@
+using System.Net.Mail;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.RateLimiting;
 using BizCraft.Api.Models;
 using BizCraft.Api.Services;
+using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
@@ -19,32 +24,73 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("SmtpSettings"));
 builder.Services.AddTransient<IEmailService, EmailService>();
 
-// Configure CORS for Angular Frontend
+// Configure Strict CORS for Trusted Frontend Origins
+var extraOrigins = (Environment.GetEnvironmentVariable("ALLOWED_ORIGINS") ?? "")
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+var allowedOrigins = new[]
+{
+    "https://bizcraft-solutions.vercel.app",
+    "https://bizcraft-app-chandans-corner-and-ai.vercel.app",
+    "https://bizcraft-app-xi.vercel.app",
+    "http://localhost:4200",
+    "http://127.0.0.1:4200"
+}.Concat(extraOrigins).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngularDev", policy =>
+    options.AddPolicy("BizCraftCors", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        policy.WithOrigins(allowedOrigins)
+              .WithMethods("GET", "POST", "DELETE", "OPTIONS")
+              .WithHeaders("Content-Type", "X-Admin-Key");
     });
+});
+
+// Configure IP-based Rate Limiting for Public Submission & AI Endpoints
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("public_submit", ctx =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 12,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
 });
 
 var app = builder.Build();
 
-app.UseCors("AllowAngularDev");
-app.UseSwagger();
-app.UseSwaggerUI(c =>
+// Security Response Headers Middleware
+app.Use(async (context, next) =>
 {
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "BizCraft API v1");
-    c.RoutePrefix = "swagger";
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    context.Response.Headers["X-XSS-Protection"] = "0";
+    await next();
 });
+
+app.UseCors("BizCraftCors");
+app.UseRateLimiter();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "BizCraft API v1");
+        c.RoutePrefix = "swagger";
+    });
+}
 
 app.MapGet("/", () => Results.Ok(new
 {
     Service = "BizCraft Solutions API",
     Status = "Running",
-    Swagger = "/swagger",
     Health = "/api/v1/health"
 }));
 
@@ -312,23 +358,66 @@ app.MapGet("/api/v1/applications/{code}", (string code) =>
     return appItem is not null ? Results.Ok(appItem) : Results.NotFound(new { Message = "Application not found" });
 });
 
+const int MaxStoreItems = 500;
+
+string? ResolveAdminApiKey()
+{
+    var envKey = Environment.GetEnvironmentVariable("ADMIN_API_KEY");
+    if (!string.IsNullOrWhiteSpace(envKey)) return envKey.Trim();
+    var cfgKey = builder.Configuration["AdminApiKey"];
+    return string.IsNullOrWhiteSpace(cfgKey) ? null : cfgKey.Trim();
+}
+
+bool IsAuthorizedAdmin(HttpContext ctx)
+{
+    var expected = ResolveAdminApiKey();
+    if (string.IsNullOrEmpty(expected)) return false;
+    if (!ctx.Request.Headers.TryGetValue("X-Admin-Key", out var providedValues)) return false;
+    var provided = providedValues.ToString().Trim();
+    if (string.IsNullOrEmpty(provided)) return false;
+    var expectedBytes = Encoding.UTF8.GetBytes(expected);
+    var providedBytes = Encoding.UTF8.GetBytes(provided);
+    return expectedBytes.Length == providedBytes.Length
+        && CryptographicOperations.FixedTimeEquals(expectedBytes, providedBytes);
+}
+
+string SanitizeText(string? input, int maxLen = 150)
+{
+    if (string.IsNullOrWhiteSpace(input)) return string.Empty;
+    var trimmed = input.Trim();
+    return trimmed.Length <= maxLen ? trimmed : trimmed[..maxLen];
+}
+
+string ExtractDigits(string? input, int maxLen = 15)
+{
+    if (string.IsNullOrWhiteSpace(input)) return string.Empty;
+    var digits = new string(input.Where(char.IsDigit).ToArray());
+    return digits.Length <= maxLen ? digits : digits[..maxLen];
+}
+
+bool IsValidEmail(string? email)
+{
+    if (string.IsNullOrWhiteSpace(email)) return false;
+    return MailAddress.TryCreate(email.Trim(), out _);
+}
+
 app.MapGet("/api/v1/health", () => Results.Ok(new
 {
     Status = "Healthy",
     DatabaseRequired = false,
     StorageMode = "ZeroDatabase (InMemory + Local JSON)",
-    InquiriesCount = inquiries.Count,
-    QuotesCount = quoteRequests.Count,
     TimestampUtc = DateTime.UtcNow
 }));
 
-app.MapGet("/api/v1/inquiries", () =>
+app.MapGet("/api/v1/inquiries", (HttpContext ctx) =>
 {
+    if (!IsAuthorizedAdmin(ctx)) return Results.Unauthorized();
     lock (storeLock) { return Results.Ok(inquiries.OrderByDescending(i => i.SubmittedAt).ToList()); }
 });
 
-app.MapDelete("/api/v1/inquiries/{id}", (string id) =>
+app.MapDelete("/api/v1/inquiries/{id}", (HttpContext ctx, string id) =>
 {
+    if (!IsAuthorizedAdmin(ctx)) return Results.Unauthorized();
     lock (storeLock)
     {
         int removed = inquiries.RemoveAll(i => i.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
@@ -338,13 +427,15 @@ app.MapDelete("/api/v1/inquiries/{id}", (string id) =>
     return Results.Ok(new { Success = true });
 });
 
-app.MapGet("/api/v1/quotes", () =>
+app.MapGet("/api/v1/quotes", (HttpContext ctx) =>
 {
+    if (!IsAuthorizedAdmin(ctx)) return Results.Unauthorized();
     lock (storeLock) { return Results.Ok(quoteRequests.OrderByDescending(q => q.GeneratedAt).ToList()); }
 });
 
-app.MapDelete("/api/v1/quotes/{refNo}", (string refNo) =>
+app.MapDelete("/api/v1/quotes/{refNo}", (HttpContext ctx, string refNo) =>
 {
+    if (!IsAuthorizedAdmin(ctx)) return Results.Unauthorized();
     lock (storeLock)
     {
         int removed = quoteRequests.RemoveAll(q => q.ReferenceNumber.Equals(refNo, StringComparison.OrdinalIgnoreCase));
@@ -356,17 +447,32 @@ app.MapDelete("/api/v1/quotes/{refNo}", (string refNo) =>
 
 app.MapPost("/api/v1/inquiries", async (ClientInquiryRequest req, IEmailService emailService) =>
 {
-    if (string.IsNullOrWhiteSpace(req.FullName) || string.IsNullOrWhiteSpace(req.Mobile))
+    req.FullName = SanitizeText(req.FullName, 120);
+    req.BusinessName = SanitizeText(req.BusinessName, 120);
+    req.Mobile = ExtractDigits(req.Mobile, 15);
+    req.Email = SanitizeText(req.Email, 120);
+    req.CityState = SanitizeText(req.CityState, 80);
+    req.InterestedAppCode = SanitizeText(req.InterestedAppCode, 30);
+    req.RequirementType = SanitizeText(req.RequirementType, 80);
+    req.PreferredContactMethod = SanitizeText(req.PreferredContactMethod, 30);
+    req.MessageDetails = SanitizeText(req.MessageDetails, 1500);
+
+    if (string.IsNullOrWhiteSpace(req.FullName) || req.Mobile.Length < 7)
     {
-        return Results.BadRequest(new { Message = "Name and Mobile number are required." });
+        return Results.BadRequest(new { Message = "Valid Name and Mobile number (7-15 digits) are required." });
     }
-    if (string.IsNullOrWhiteSpace(req.Id))
+    if (!string.IsNullOrWhiteSpace(req.Email) && !req.Email.Equals("N/A", StringComparison.OrdinalIgnoreCase) && !IsValidEmail(req.Email))
     {
-        req.Id = $"INQ-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString()[^6..]}";
+        req.Email = "N/A";
     }
+    req.Id = $"INQ-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString()[^6..]}";
     req.SubmittedAt = DateTime.UtcNow;
 
-    lock (storeLock) { inquiries.Insert(0, req); }
+    lock (storeLock)
+    {
+        inquiries.Insert(0, req);
+        if (inquiries.Count > MaxStoreItems) inquiries.RemoveRange(MaxStoreItems, inquiries.Count - MaxStoreItems);
+    }
     PersistLocalStore();
 
     // Asynchronously dispatch email notification
@@ -385,13 +491,32 @@ app.MapPost("/api/v1/inquiries", async (ClientInquiryRequest req, IEmailService 
     return Results.Ok(new
     {
         Success = true,
+        InquiryId = req.Id,
         Message = $"Thank you {req.FullName}! Your inquiry has been received. Chandan Kr Mandal will reach out to you within 24 hours.",
         DirectWhatsAppUrl = $"https://wa.me/919851632391?text=Hi%20Chandan,%20I%20am%20{Uri.EscapeDataString(req.FullName)}.%20Interested%20in%20{Uri.EscapeDataString(req.InterestedAppCode ?? "software solutions")}"
     });
-});
+}).RequireRateLimiting("public_submit");
 
 app.MapPost("/api/v1/quote/calculate", async (QuoteCalculationRequest req, IEmailService emailService) =>
 {
+    req.ClientName = SanitizeText(req.ClientName, 120);
+    req.BusinessName = SanitizeText(req.BusinessName, 120);
+    req.Mobile = ExtractDigits(req.Mobile, 15);
+    req.Email = SanitizeText(req.Email, 120);
+    req.BaseAppCode = SanitizeText(req.BaseAppCode, 30);
+    req.DeploymentType = SanitizeText(req.DeploymentType, 40);
+    req.CustomizationTier = SanitizeText(req.CustomizationTier, 50);
+    req.MaintenancePlan = SanitizeText(req.MaintenancePlan, 40);
+    req.Notes = SanitizeText(req.Notes, 1500);
+    req.EstimatedCounters = Math.Clamp(req.EstimatedCounters, 1, 100);
+    req.EstimatedBranches = Math.Clamp(req.EstimatedBranches, 1, 50);
+    req.ExtraStaticPages = Math.Clamp(req.ExtraStaticPages, 0, 50);
+    req.ExtraDynamicPages = Math.Clamp(req.ExtraDynamicPages, 0, 50);
+    if (!string.IsNullOrWhiteSpace(req.Email) && !req.Email.Equals("N/A", StringComparison.OrdinalIgnoreCase) && !IsValidEmail(req.Email))
+    {
+        req.Email = "";
+    }
+
     var matchedProduct = applications.FirstOrDefault(a => a.AppCode.Equals(req.BaseAppCode, StringComparison.OrdinalIgnoreCase));
     decimal basePrice = matchedProduct?.StandardPriceStartingFrom ?? 85000m;
     decimal hostingDomain = req.IncludeHostingAndDomain ? (matchedProduct?.HostingAndDomainAnnual ?? 15000m) : 0m;
@@ -400,7 +525,7 @@ app.MapPost("/api/v1/quote/calculate", async (QuoteCalculationRequest req, IEmai
 
     decimal counterFactor = Math.Max(0, req.EstimatedCounters - 1) * 4000m;
     decimal branchFactor = Math.Max(0, req.EstimatedBranches - 1) * 15000m;
-    decimal addonsCost = (req.SelectedAddons?.Count ?? 0) * 8500m;
+    decimal addonsCost = Math.Min(20, req.SelectedAddons?.Count ?? 0) * 8500m;
     decimal scaleAndAddons = counterFactor + branchFactor + addonsCost;
 
     decimal customCost = req.CustomizationTier switch
@@ -409,7 +534,7 @@ app.MapPost("/api/v1/quote/calculate", async (QuoteCalculationRequest req, IEmai
         "Custom Workflow Modules" => matchedProduct?.CustomizationStartingFrom * 2 ?? 36000m,
         _ => 0m
     };
-    decimal pagesCost = (Math.Max(0, req.ExtraStaticPages) * staticRate) + (Math.Max(0, req.ExtraDynamicPages) * dynamicRate);
+    decimal pagesCost = (req.ExtraStaticPages * staticRate) + (req.ExtraDynamicPages * dynamicRate);
     decimal pagesAndCustomization = customCost + pagesCost;
 
     decimal deployMultiplier = req.DeploymentType switch
@@ -443,7 +568,7 @@ app.MapPost("/api/v1/quote/calculate", async (QuoteCalculationRequest req, IEmai
         DeploymentType = req.DeploymentType,
         Counters = req.EstimatedCounters,
         Branches = req.EstimatedBranches,
-        SelectedAddons = req.SelectedAddons ?? new(),
+        SelectedAddons = (req.SelectedAddons ?? new()).Take(20).Select(a => SanitizeText(a, 100)).ToList(),
         ApplicationBaseCost = basePrice,
         ScaleAndAddonsCost = scaleAndAddons,
         PagesAndCustomizationCost = pagesAndCustomization,
@@ -455,7 +580,11 @@ app.MapPost("/api/v1/quote/calculate", async (QuoteCalculationRequest req, IEmai
         Summary = $"Turnkey TCO for {req.BusinessName} ({req.BaseAppCode}, {req.DeploymentType}): App Base ₹{basePrice:N0}, Hosting/Domain ₹{hostingDomain:N0}, Pages/Custom ₹{pagesAndCustomization:N0}, Maintenance ({req.MaintenancePlan}) ₹{maintenanceCost:N0}."
     };
 
-    lock (storeLock) { quoteRequests.Insert(0, response); }
+    lock (storeLock)
+    {
+        quoteRequests.Insert(0, response);
+        if (quoteRequests.Count > MaxStoreItems) quoteRequests.RemoveRange(MaxStoreItems, quoteRequests.Count - MaxStoreItems);
+    }
     PersistLocalStore();
 
     // Asynchronously dispatch quotation email notification to admin & client copy
@@ -472,20 +601,21 @@ app.MapPost("/api/v1/quote/calculate", async (QuoteCalculationRequest req, IEmai
     });
 
     return Results.Ok(response);
-});
+}).RequireRateLimiting("public_submit");
 
-app.MapPost("/api/v1/email/test", async (IEmailService emailService) =>
+app.MapPost("/api/v1/email/test", async (HttpContext ctx, IEmailService emailService) =>
 {
+    if (!IsAuthorizedAdmin(ctx)) return Results.Unauthorized();
     bool sent = await emailService.SendEmailAsync(
         "chandankr.mandal87@gmail.com",
-        "BizCraft Solutions — SMTP Email Verification Test",
-        "<div style='font-family: Arial; padding: 20px;'><h2 style='color:#1e3a8a;'>SMTP Test Successful!</h2><p>Your Gmail SMTP settings (Port 587, TLS) are working on BizCraft Solutions.</p></div>"
+        "BizCraft Solutions — Email Verification Test",
+        "<div style='font-family: Arial; padding: 20px;'><h2 style='color:#1e3a8a;'>Email Delivery Test Successful!</h2><p>Your configured mail transport is working on BizCraft Solutions.</p></div>"
     );
     return Results.Ok(new
     {
         Success = sent,
         Recipient = "chandankr.mandal87@gmail.com",
-        Message = sent ? "Verification test email successfully dispatched via Gmail SMTP." : "Failed to dispatch email. Please check your network connection or credentials."
+        Message = sent ? "Verification test email successfully dispatched." : "Failed to dispatch email. Check logs and environment credentials."
     });
 });
 
@@ -571,7 +701,7 @@ app.MapPost("/api/v1/ai-consultant", (AIConsultationRequest req) =>
         RecommendedAppCode = recommendedApp,
         DirectWhatsAppUrl = "https://wa.me/919851632391?text=Hi%20Chandan,%20I%20am%20consulting%20with%20your%20AI%20Advisor%20and%20want%20to%20discuss%20my%20business%20requirements."
     });
-});
+}).RequireRateLimiting("public_submit");
 
 app.Run();
 

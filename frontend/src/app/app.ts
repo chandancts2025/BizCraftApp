@@ -74,10 +74,6 @@ export class App implements OnInit {
     this.toastNotification.set(null);
   }
 
-  // SEO & Google Search Inspector State
-  isSeoModalOpen = signal<boolean>(false);
-  seoPreviewTarget = signal<string>('ALL');
-
   // FAQ & Knowledge Base State
   faqSearchQuery = signal<string>('');
   selectedFaqCategory = signal<string>('ALL');
@@ -339,15 +335,6 @@ export class App implements OnInit {
     this.seoService.updateForProduct(tab);
   }
 
-  openSeoModal(target: string = 'ALL'): void {
-    this.seoPreviewTarget.set(target);
-    this.isSeoModalOpen.set(true);
-  }
-
-  closeSeoModal(): void {
-    this.isSeoModalOpen.set(false);
-  }
-
   // ==========================================
   // UNIVERSAL PRINT ENGINE & AUDIO FX
   // ==========================================
@@ -474,7 +461,7 @@ export class App implements OnInit {
     } else {
       text = `*NEWTOWN WELLNESS PHARMACY*\nCash Memo: RX-2026-7491\nPatient: ${this.patientName()}\nDoctor: ${this.doctorName()}\n*Total Payable: ₹${this.pharmaCartGrandTotal()}*\nSchedule H/H1 statutory compliance verified.`;
     }
-    window.open(`https://wa.me/919851632391?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/919851632391?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 
   toggleMobileMenu(): void {
@@ -1678,6 +1665,6 @@ export class App implements OnInit {
 
   openWhatsApp(customText?: string): void {
     const text = customText || `Hi Chandan, I visited BizCraft Solutions and would like to discuss software requirements for my business.`;
-    window.open(`https://wa.me/919851632391?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/919851632391?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 }

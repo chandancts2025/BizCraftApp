@@ -18,8 +18,15 @@ public class EmailService : IEmailService
         _logger = logger;
     }
 
+    private static string SanitizeHeader(string? s) =>
+        (s ?? string.Empty).Replace("\r", " ").Replace("\n", " ").Trim();
+
+    private static string SafeDigits(string? s) =>
+        new string((s ?? string.Empty).Where(char.IsDigit).ToArray());
+
     public async Task<bool> SendEmailAsync(string toEmail, string subject, string htmlBody, string? replyTo = null)
     {
+        subject = SanitizeHeader(subject);
         if (string.IsNullOrWhiteSpace(toEmail))
         {
             _logger.LogWarning("Recipient email is empty. Skipping email dispatch.");
@@ -106,8 +113,15 @@ public class EmailService : IEmailService
 
     public async Task<bool> SendInquiryNotificationAsync(ClientInquiryRequest inquiry)
     {
+        string safeName = WebUtility.HtmlEncode(inquiry.FullName);
+        string safePhone = SafeDigits(inquiry.Mobile);
+        string safeEmail = WebUtility.HtmlEncode(inquiry.Email);
+        string safeApp = WebUtility.HtmlEncode(inquiry.InterestedAppCode ?? "General");
+        string safeReqType = WebUtility.HtmlEncode(inquiry.RequirementType);
+        string safeMethod = WebUtility.HtmlEncode(inquiry.PreferredContactMethod);
+
         // 1. Send alert notification to Chandan Kr Mandal
-        string adminSubject = $"[BizCraft Lead] New Contact from {inquiry.FullName} ({inquiry.InterestedAppCode ?? "General"})";
+        string adminSubject = SanitizeHeader($"[BizCraft Lead] New Contact from {inquiry.FullName} ({inquiry.InterestedAppCode ?? "General"})");
         string adminBody = $@"
 <!DOCTYPE html>
 <html>
@@ -136,14 +150,14 @@ public class EmailService : IEmailService
     </div>
     <div class='content'>
       <table>
-        <tr><th>Full Name</th><td><strong>{WebUtility.HtmlEncode(inquiry.FullName)}</strong></td></tr>
+        <tr><th>Full Name</th><td><strong>{safeName}</strong></td></tr>
         <tr><th>Business Name</th><td>{WebUtility.HtmlEncode(inquiry.BusinessName ?? "N/A")}</td></tr>
-        <tr><th>Mobile / Phone</th><td><a href='tel:{inquiry.Mobile}'>+91 {inquiry.Mobile}</a></td></tr>
-        <tr><th>Email Address</th><td><a href='mailto:{inquiry.Email}'>{inquiry.Email}</a></td></tr>
+        <tr><th>Mobile / Phone</th><td><a href='tel:+91{safePhone}'>+91 {WebUtility.HtmlEncode(inquiry.Mobile)}</a></td></tr>
+        <tr><th>Email Address</th><td>{safeEmail}</td></tr>
         <tr><th>City / Location</th><td>{WebUtility.HtmlEncode(inquiry.CityState ?? "Kolkata")}</td></tr>
-        <tr><th>Interested Application</th><td><strong>{inquiry.InterestedAppCode ?? "General Solutions"}</strong></td></tr>
-        <tr><th>Requirement Type</th><td>{inquiry.RequirementType}</td></tr>
-        <tr><th>Preferred Contact</th><td>{inquiry.PreferredContactMethod}</td></tr>
+        <tr><th>Interested Application</th><td><strong>{safeApp}</strong></td></tr>
+        <tr><th>Requirement Type</th><td>{safeReqType}</td></tr>
+        <tr><th>Preferred Contact</th><td>{safeMethod}</td></tr>
       </table>
 
       <div class='message-box'>
@@ -152,7 +166,7 @@ public class EmailService : IEmailService
       </div>
 
       <div style='text-align: center;'>
-        <a href='https://wa.me/91{inquiry.Mobile}?text=Hi%20{Uri.EscapeDataString(inquiry.FullName)},%20thank%20you%20for%20contacting%20BizCraft%20Solutions.' class='cta-btn'>
+        <a href='https://wa.me/91{safePhone}?text=Hi%20{Uri.EscapeDataString(inquiry.FullName)},%20thank%20you%20for%20contacting%20BizCraft%20Solutions.' class='cta-btn'>
           Direct Chat on WhatsApp
         </a>
       </div>
@@ -191,13 +205,13 @@ public class EmailService : IEmailService
     </div>
     <div class='content'>
       <p>Dear <strong>{WebUtility.HtmlEncode(inquiry.FullName)}</strong>,</p>
-      <p>Thank you for reaching out to <strong>BizCraft Solutions</strong>. We have received your inquiry regarding <strong>{inquiry.InterestedAppCode ?? "our business software solutions"}</strong>.</p>
+      <p>Thank you for reaching out to <strong>BizCraft Solutions</strong>. We have received your inquiry regarding <strong>{safeApp}</strong>.</p>
       
       <div class='highlight'>
         <strong>Your Request Summary:</strong><br/>
         • Business: {WebUtility.HtmlEncode(inquiry.BusinessName ?? "Self / Independent")}<br/>
-        • Requirement: {inquiry.RequirementType}<br/>
-        • Preferred Communication: {inquiry.PreferredContactMethod}
+        • Requirement: {safeReqType}<br/>
+        • Preferred Communication: {safeMethod}
       </div>
 
       <p>Senior Technical Lead <strong>Chandan Kr Mandal</strong> will personally review your specifications and get in touch with you within 24 hours.</p>
@@ -228,7 +242,13 @@ public class EmailService : IEmailService
     public async Task<bool> SendQuoteNotificationAsync(QuoteCalculationRequest request, QuoteCalculationResponse response)
     {
         // 1. Send alert notification to Chandan Kr Mandal
-        string adminSubject = $"[BizCraft Quote] #{response.ReferenceNumber}: {request.BusinessName} (₹{response.EstimatedMinCost:N0} - ₹{response.EstimatedMaxCost:N0})";
+        string safeRef = WebUtility.HtmlEncode(response.ReferenceNumber);
+        string safeClientName = WebUtility.HtmlEncode(request.ClientName);
+        string safeBiz = WebUtility.HtmlEncode(request.BusinessName);
+        string safeMobileDigits = SafeDigits(request.Mobile);
+        string safeBaseApp = WebUtility.HtmlEncode(request.BaseAppCode);
+        string safeDeploy = WebUtility.HtmlEncode(request.DeploymentType);
+        string adminSubject = SanitizeHeader($"[BizCraft Quote] #{response.ReferenceNumber}: {request.BusinessName} (₹{response.EstimatedMinCost:N0} - ₹{response.EstimatedMaxCost:N0})");
         string addonsList = (request.SelectedAddons != null && request.SelectedAddons.Count > 0)
             ? string.Join(", ", request.SelectedAddons)
             : "None";
@@ -254,7 +274,7 @@ public class EmailService : IEmailService
   <div class='card'>
     <div class='header'>
       <h2 style='margin:0;'>BizCraft Solutions — Custom Quotation Generated</h2>
-      <p style='margin:4px 0 0; font-size:13px;'>Reference: <strong>{response.ReferenceNumber}</strong></p>
+      <p style='margin:4px 0 0; font-size:13px;'>Reference: <strong>{safeRef}</strong></p>
     </div>
     <div class='content'>
       <div class='price-box'>
@@ -264,12 +284,12 @@ public class EmailService : IEmailService
       </div>
 
       <table>
-        <tr><th>Client Name</th><td><strong>{WebUtility.HtmlEncode(request.ClientName)}</strong></td></tr>
-        <tr><th>Business Name</th><td>{WebUtility.HtmlEncode(request.BusinessName)}</td></tr>
-        <tr><th>Mobile Number</th><td><a href='tel:{request.Mobile}'>+91 {request.Mobile}</a></td></tr>
-        <tr><th>Email Address</th><td><a href='mailto:{request.Email}'>{request.Email}</a></td></tr>
-        <tr><th>Base Solution</th><td><strong>{request.BaseAppCode}</strong></td></tr>
-        <tr><th>Deployment Model</th><td>{request.DeploymentType}</td></tr>
+        <tr><th>Client Name</th><td><strong>{safeClientName}</strong></td></tr>
+        <tr><th>Business Name</th><td>{safeBiz}</td></tr>
+        <tr><th>Mobile Number</th><td><a href='tel:+91{safeMobileDigits}'>+91 {WebUtility.HtmlEncode(request.Mobile)}</a></td></tr>
+        <tr><th>Email Address</th><td>{WebUtility.HtmlEncode(request.Email)}</td></tr>
+        <tr><th>Base Solution</th><td><strong>{safeBaseApp}</strong></td></tr>
+        <tr><th>Deployment Model</th><td>{safeDeploy}</td></tr>
         <tr><th>Counters / Outlets</th><td>{request.EstimatedCounters} Counters / {request.EstimatedBranches} Outlets</td></tr>
         <tr><th>Extra Pages (Static/Dyn)</th><td>+{request.ExtraStaticPages} Static / +{request.ExtraDynamicPages} Dynamic</td></tr>
         <tr><th>Customization Tier</th><td>{WebUtility.HtmlEncode(request.CustomizationTier)} (₹{response.PagesAndCustomizationCost:N0})</td></tr>
@@ -280,7 +300,7 @@ public class EmailService : IEmailService
       </table>
 
       <div style='text-align:center; margin-top:20px;'>
-        <a href='https://wa.me/91{request.Mobile}?text=Hi%20{Uri.EscapeDataString(request.ClientName)},%20received%20your%20quote%20request%20{response.ReferenceNumber}%20for%20{Uri.EscapeDataString(request.BusinessName)}.' style='background:#25d366; color:#ffffff; padding:10px 20px; border-radius:6px; text-decoration:none; font-weight:bold;'>
+        <a href='https://wa.me/91{safeMobileDigits}?text=Hi%20{Uri.EscapeDataString(request.ClientName)},%20received%20your%20quote%20request%20{Uri.EscapeDataString(response.ReferenceNumber)}%20for%20{Uri.EscapeDataString(request.BusinessName)}.' style='background:#25d366; color:#ffffff; padding:10px 20px; border-radius:6px; text-decoration:none; font-weight:bold;'>
           Contact Client on WhatsApp
         </a>
       </div>
@@ -326,15 +346,15 @@ public class EmailService : IEmailService
       <p>Thank you for using the <strong>BizCraft Solutions Interactive Quote Builder</strong>. Here is your official scope estimate:</p>
 
       <div class='quote-summary'>
-        <div style='font-size:12px; color:#166534; font-weight:700;'>QUOTATION REFERENCE: {response.ReferenceNumber}</div>
+        <div style='font-size:12px; color:#166534; font-weight:700;'>QUOTATION REFERENCE: {safeRef}</div>
         <div class='quote-price'>₹{response.EstimatedMinCost:N0} – ₹{response.EstimatedMaxCost:N0}</div>
         <div style='font-size:13px; color:#15803d;'>Estimated Delivery: <strong>{response.EstimatedWeeks} Weeks</strong></div>
       </div>
 
       <table>
-        <tr><th>Business / Organization</th><td>{WebUtility.HtmlEncode(request.BusinessName)}</td></tr>
-        <tr><th>Base Solution</th><td>{request.BaseAppCode}</td></tr>
-        <tr><th>Deployment Model</th><td>{request.DeploymentType}</td></tr>
+        <tr><th>Business / Organization</th><td>{safeBiz}</td></tr>
+        <tr><th>Base Solution</th><td>{safeBaseApp}</td></tr>
+        <tr><th>Deployment Model</th><td>{safeDeploy}</td></tr>
         <tr><th>Hardware / Outlets</th><td>{request.EstimatedCounters} Counters / {request.EstimatedBranches} Outlets</td></tr>
         <tr><th>Selected Modules</th><td>{WebUtility.HtmlEncode(addonsList)}</td></tr>
       </table>

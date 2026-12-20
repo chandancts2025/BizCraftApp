@@ -2,7 +2,8 @@
 @if (toastNotification()) {
 <div class="biz-toast" [ngClass]="'toast-' + toastNotification()!.type" (click)="dismissToast()">
   <span class="toast-icon">
-    {{ toastNotification()!.type === 'success' ? '✅' : toastNotification()!.type === 'warning' ? '⚠️' : toastNotification()!.type === 'error' ? '⛔' : 'ℹ️' }}
+    {{ toastNotification()!.type === 'success' ? '✅' : toastNotification()!.type === 'warning' ? '⚠️' :
+    toastNotification()!.type === 'error' ? '⛔' : 'ℹ️' }}
   </span>
   <span class="toast-msg">{{ toastNotification()!.text }}</span>
   <button class="toast-close" (click)="dismissToast()">✕</button>
@@ -61,14 +62,15 @@
     <!-- Desktop Nav Links -->
     <nav class="nav-links">
       <button class="nav-pill" [class.active]="activeNav() === 'applications'" (click)="scrollTo('applications')">
-        Apps
+        Apps (5)
       </button>
-      <button class="nav-pill" [class.active]="activeNav() === 'custom-solutions'" (click)="scrollTo('custom-solutions')">
+      <button class="nav-pill" [class.active]="activeNav() === 'custom-solutions'"
+        (click)="scrollTo('custom-solutions')">
         Custom
       </button>
       <button class="nav-pill nav-pill-demo" [class.active]="activeNav() === 'simulators'"
         (click)="scrollTo('simulators')">
-        <span class="nav-indicator-dot"></span> Demos
+        <span class="nav-indicator-dot"></span> Live Demos
       </button>
       <button class="nav-pill" [class.active]="activeNav() === 'ai-advisor'" (click)="scrollTo('ai-advisor')">
         <span class="badge badge-purple text-xs">AI</span> Advisor
@@ -96,6 +98,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
+        <span class="hidden-mobile">Google SERP</span>
         <span class="badge badge-emerald text-xs">SEO</span>
       </button>
 
@@ -216,7 +219,8 @@
         Explore 5 turnkey systems for <strong>Retail Supermarkets</strong>, <strong>Jewelry Showrooms</strong>,
         <strong>Mobile Stores &amp; Repair Labs</strong>, <strong>Schools &amp; Coaching Institutes</strong>, and
         <strong>Pharmacies</strong> — plus <strong>100% custom-engineered software</strong> for <strong>Retail Shops,
-          Hotels, Restaurants, Cafes, Clinics, Salons &amp; Wholesale Businesses</strong>. Architected by Senior Technical
+          Hotels, Restaurants, Cafes, Clinics, Salons &amp; Wholesale Businesses</strong>. Architected by Senior
+        Technical
         Lead <strong>Chandan Kr Mandal</strong> for speed, audit compliance, and growth.
       </p>
 
@@ -455,7 +459,8 @@
             </div>
             <div class="tco-mini-row">
               <span>📄 Static / Dynamic Pages:</span>
-              <strong>₹{{ app.pricingBreakdown.extraStaticPagePrice | number }} / ₹{{ app.pricingBreakdown.extraDynamicPagePrice | number }}</strong>
+              <strong>₹{{ app.pricingBreakdown.extraStaticPagePrice | number }} / ₹{{
+                app.pricingBreakdown.extraDynamicPagePrice | number }}</strong>
             </div>
             <div class="tco-mini-row">
               <span>🔧 Customization From:</span>
@@ -463,7 +468,8 @@
             </div>
             <div class="tco-mini-row">
               <span>🛡️ Periodic AMC:</span>
-              <strong>₹{{ app.pricingBreakdown.monthlyAmc | number }}/mo (₹{{ app.pricingBreakdown.annualAmc | number }}/yr)</strong>
+              <strong>₹{{ app.pricingBreakdown.monthlyAmc | number }}/mo (₹{{ app.pricingBreakdown.annualAmc | number
+                }}/yr)</strong>
             </div>
           </div>
 
@@ -484,8 +490,7 @@
               Request Customization
             </button>
             @if (app.liveAppUrl) {
-            <a [href]="app.liveAppUrl" target="_blank" rel="noopener noreferrer"
-              class="btn btn-emerald-outline btn-sm">
+            <a [href]="app.liveAppUrl" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline btn-sm">
               Open Live App ↗
             </a>
             }
@@ -556,8 +561,10 @@
         <span class="badge badge-emerald mb-2">Zero Vendor Lock-In • Complete Ownership</span>
         <h3>Have a Unique Shop, Hotel, Restaurant, or Enterprise Workflow?</h3>
         <p>
-          Share your manual registers, billing formats, or daily operations. We deliver production-ready Angular + .NET Core
-          applications (Cloud, Local Windows/LAN, or Mobile Companion) with GST compliance, thermal/A4 printing, WhatsApp alerts,
+          Share your manual registers, billing formats, or daily operations. We deliver production-ready Angular + .NET
+          Core
+          applications (Cloud, Local Windows/LAN, or Mobile Companion) with GST compliance, thermal/A4 printing,
+          WhatsApp alerts,
           and ongoing AMC support.
         </p>
       </div>
@@ -699,8 +706,9 @@
             <div class="input-icon-wrapper flex-1">
               <span class="input-icon">🔍</span>
               <label for="posBarcodeInput" class="sr-only">Barcode or Item Name</label>
-              <input #posBarcodeField id="posBarcodeInput" name="posBarcodeInput" type="text" class="form-control" [(ngModel)]="barcodeInput"
-                placeholder="Scan Barcode (e.g. 8901234001) or Type Item Name..." (keyup.enter)="scanBarcode()" />
+              <input #posBarcodeField id="posBarcodeInput" name="posBarcodeInput" type="text" class="form-control"
+                [(ngModel)]="barcodeInput" placeholder="Scan Barcode (e.g. 8901234001) or Type Item Name..."
+                (keyup.enter)="scanBarcode()" />
             </div>
             <button class="btn btn-primary" (click)="scanBarcode()">Scan Barcode</button>
           </div>
@@ -708,11 +716,13 @@
           <!-- Promo Coupon Validator Bar (Aligned with BillEase Pro Coupon Engine) -->
           <div class="flex items-center gap-2 mb-3 flex-wrap text-xs">
             <label for="posPromoCode" class="font-bold text-slate-600">🎟️ Promo Coupon:</label>
-            <input id="posPromoCode" name="posPromoCode" type="text" class="form-control w-40 text-xs uppercase font-mono" [(ngModel)]="promoCodeInput"
+            <input id="posPromoCode" name="posPromoCode" type="text"
+              class="form-control w-40 text-xs uppercase font-mono" [(ngModel)]="promoCodeInput"
               placeholder="WELCOME5 / SUPER10" (keyup.enter)="applyPromoCode()" />
             <button class="btn btn-secondary btn-xs" (click)="applyPromoCode()">Apply Coupon</button>
             @if (appliedPromo()) {
-            <span class="badge badge-emerald text-2xs">✓ {{ appliedPromo()!.code }} (+{{ appliedPromo()!.percent }}% Off)</span>
+            <span class="badge badge-emerald text-2xs">✓ {{ appliedPromo()!.code }} (+{{ appliedPromo()!.percent }}%
+              Off)</span>
             } @else {
             <button class="quick-pill" (click)="promoCodeInput = 'SUPER10'; applyPromoCode()">Try SUPER10</button>
             }
@@ -779,8 +789,8 @@
           <div class="cart-bottom-controls">
             <div class="discount-control">
               <label for="posDiscountPercent" class="text-xs font-semibold text-slate-600">Special Discount (%):</label>
-              <input id="posDiscountPercent" name="posDiscountPercent" type="number" class="form-control w-20 text-center" [(ngModel)]="discountPercent" min="0"
-                max="50" />
+              <input id="posDiscountPercent" name="posDiscountPercent" type="number"
+                class="form-control w-20 text-center" [(ngModel)]="discountPercent" min="0" max="50" />
             </div>
             <div class="tender-control">
               <span class="text-xs font-semibold text-slate-600">Payment Mode:</span>
@@ -808,8 +818,8 @@
               </div>
               <div class="flex items-center gap-2">
                 <label for="posTenderAmount" class="font-bold text-slate-600">Tender (₹):</label>
-                <input id="posTenderAmount" name="posTenderAmount" type="number" class="form-control w-24 text-center font-bold text-xs"
-                  [(ngModel)]="posTenderAmount" min="0" />
+                <input id="posTenderAmount" name="posTenderAmount" type="number"
+                  class="form-control w-24 text-center font-bold text-xs" [(ngModel)]="posTenderAmount" min="0" />
               </div>
             </div>
 
@@ -975,13 +985,16 @@
         </div>
       </div>
 
-      <div class="px-4 py-2 bg-amber-900/10 border-b border-amber-200/70 mt-3 flex justify-between items-center text-xs text-amber-950 font-semibold flex-wrap gap-2">
+      <div
+        class="px-4 py-2 bg-amber-900/10 border-b border-amber-200/70 mt-3 flex justify-between items-center text-xs text-amber-950 font-semibold flex-wrap gap-2">
         <span>Official Assaying Feed: {{ bullionLastUpdated() }} • BIS IS 1417:2019 Active</span>
         <div class="flex items-center gap-2">
-          <button class="sub-mode-pill" [class.active]="jewelSubTab() === 'SHOWROOM'" (click)="jewelSubTab.set('SHOWROOM')">
+          <button class="sub-mode-pill" [class.active]="jewelSubTab() === 'SHOWROOM'"
+            (click)="jewelSubTab.set('SHOWROOM')">
             💍 Showroom POS &amp; HUID Billing
           </button>
-          <button class="sub-mode-pill" [class.active]="jewelSubTab() === 'GOLDLOAN'" (click)="jewelSubTab.set('GOLDLOAN')">
+          <button class="sub-mode-pill" [class.active]="jewelSubTab() === 'GOLDLOAN'"
+            (click)="jewelSubTab.set('GOLDLOAN')">
             🏦 Gold Loan (Girvi / 75% LTV)
           </button>
         </div>
@@ -1006,7 +1019,8 @@
                 <div class="flex items-center gap-2 mt-1 flex-wrap">
                   <span class="badge badge-amber text-2xs">{{ item.karat }}</span>
                   <span class="text-2xs text-slate-500 font-mono">Gross: <strong>{{ item.gross }}g</strong></span>
-                  <span class="text-2xs text-emerald-700 font-mono">Net: <strong>{{ (item.gross - item.stone).toFixed(2) }}g</strong></span>
+                  <span class="text-2xs text-emerald-700 font-mono">Net: <strong>{{ (item.gross - item.stone).toFixed(2)
+                      }}g</strong></span>
                 </div>
               </div>
               <button class="btn btn-secondary btn-xs select-item-btn">Load</button>
@@ -1019,7 +1033,8 @@
           <div class="form-grid-2">
             <div class="form-group">
               <label for="jewelKarat" class="form-label">Ornament Karatage &amp; Purity:</label>
-              <select id="jewelKarat" name="jewelKarat" class="form-control" [ngModel]="selectedKarat()" (ngModelChange)="selectedKarat.set($event)">
+              <select id="jewelKarat" name="jewelKarat" class="form-control" [ngModel]="selectedKarat()"
+                (ngModelChange)="selectedKarat.set($event)">
                 <option value="22K">22K Hallmark Gold (91.6% Standard Purity)</option>
                 <option value="24K">24K Pure Gold Bullion (99.9% Fine Bullion)</option>
                 <option value="18K">18K Diamond Gold (75.0% Fine Alloy)</option>
@@ -1028,45 +1043,48 @@
             </div>
             <div class="form-group">
               <label for="jewelOrnamentName" class="form-label">Ornament Description / Tag:</label>
-              <input id="jewelOrnamentName" name="jewelOrnamentName" type="text" class="form-control" [ngModel]="ornamentName()"
-                (ngModelChange)="ornamentName.set($event)" />
+              <input id="jewelOrnamentName" name="jewelOrnamentName" type="text" class="form-control"
+                [ngModel]="ornamentName()" (ngModelChange)="ornamentName.set($event)" />
             </div>
           </div>
 
           <div class="form-grid-3">
             <div class="form-group">
               <label for="jewelGrossWeight" class="form-label">Gross Weight (g):</label>
-              <input id="jewelGrossWeight" name="jewelGrossWeight" type="number" step="0.01" class="form-control font-mono" [ngModel]="grossWeight()"
-                (ngModelChange)="grossWeight.set($event)" />
+              <input id="jewelGrossWeight" name="jewelGrossWeight" type="number" step="0.01"
+                class="form-control font-mono" [ngModel]="grossWeight()" (ngModelChange)="grossWeight.set($event)" />
             </div>
             <div class="form-group">
               <label for="jewelStoneWeight" class="form-label">Stone / Beads Wt (g):</label>
-              <input id="jewelStoneWeight" name="jewelStoneWeight" type="number" step="0.01" class="form-control font-mono text-rose-600" [ngModel]="stoneWeight()"
+              <input id="jewelStoneWeight" name="jewelStoneWeight" type="number" step="0.01"
+                class="form-control font-mono text-rose-600" [ngModel]="stoneWeight()"
                 (ngModelChange)="stoneWeight.set($event)" />
             </div>
             <div class="form-group">
               <label for="jewelNetWeight" class="form-label">Net Gold Weight:</label>
-              <input id="jewelNetWeight" name="jewelNetWeight" type="text" class="form-control font-bold font-mono text-amber-900 bg-amber-50"
-                [value]="netGoldWeight() + ' g'" readonly />
+              <input id="jewelNetWeight" name="jewelNetWeight" type="text"
+                class="form-control font-bold font-mono text-amber-900 bg-amber-50" [value]="netGoldWeight() + ' g'"
+                readonly />
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="form-group">
               <label for="jewelWastage" class="form-label">Wastage / Melting Allowance (%):</label>
-              <input id="jewelWastage" name="jewelWastage" type="number" step="0.1" class="form-control font-mono" [ngModel]="wastagePercent()"
-                (ngModelChange)="wastagePercent.set($event)" />
+              <input id="jewelWastage" name="jewelWastage" type="number" step="0.1" class="form-control font-mono"
+                [ngModel]="wastagePercent()" (ngModelChange)="wastagePercent.set($event)" />
             </div>
             <div class="form-group">
               <label for="jewelMakingCharge" class="form-label">Making Charge (₹/Gram):</label>
-              <input id="jewelMakingCharge" name="jewelMakingCharge" type="number" class="form-control font-mono" [ngModel]="makingChargePerGram()"
-                (ngModelChange)="makingChargePerGram.set($event)" />
+              <input id="jewelMakingCharge" name="jewelMakingCharge" type="number" class="form-control font-mono"
+                [ngModel]="makingChargePerGram()" (ngModelChange)="makingChargePerGram.set($event)" />
             </div>
           </div>
 
           <!-- Old Gold Exchange & Tunch Purity Testing -->
           <div class="exchange-card">
-            <label for="jewelOldGoldCheck" class="flex items-center gap-2 cursor-pointer font-bold text-sm text-slate-800">
+            <label for="jewelOldGoldCheck"
+              class="flex items-center gap-2 cursor-pointer font-bold text-sm text-slate-800">
               <input id="jewelOldGoldCheck" name="jewelOldGoldCheck" type="checkbox" [checked]="hasOldGoldExchange()"
                 (change)="hasOldGoldExchange.set(!hasOldGoldExchange())" />
               <span>Customer Old Gold Exchange Credit (Tunch Testing Desk)</span>
@@ -1076,17 +1094,19 @@
             <div class="form-grid-3 mt-3 pt-2 border-t border-amber-200">
               <div class="form-group mb-0">
                 <label for="jewelOldWeight" class="text-xs font-semibold text-slate-600">Old Weight (g):</label>
-                <input id="jewelOldWeight" name="jewelOldWeight" type="number" step="0.01" class="form-control font-mono text-xs" [ngModel]="oldGoldWeight()"
+                <input id="jewelOldWeight" name="jewelOldWeight" type="number" step="0.01"
+                  class="form-control font-mono text-xs" [ngModel]="oldGoldWeight()"
                   (ngModelChange)="oldGoldWeight.set($event)" />
               </div>
               <div class="form-group mb-0">
                 <label for="jewelOldPurity" class="text-xs font-semibold text-slate-600">Assayed Purity (%):</label>
-                <input id="jewelOldPurity" name="jewelOldPurity" type="number" class="form-control font-mono text-xs" [ngModel]="oldGoldPurityPercent()"
-                  (ngModelChange)="oldGoldPurityPercent.set($event)" />
+                <input id="jewelOldPurity" name="jewelOldPurity" type="number" class="form-control font-mono text-xs"
+                  [ngModel]="oldGoldPurityPercent()" (ngModelChange)="oldGoldPurityPercent.set($event)" />
               </div>
               <div class="form-group mb-0">
                 <div class="text-xs font-semibold text-emerald-800">Buyback Credit (₹):</div>
-                <div class="p-2 bg-emerald-100/70 border border-emerald-300 rounded text-xs font-bold text-emerald-950 font-mono">
+                <div
+                  class="p-2 bg-emerald-100/70 border border-emerald-300 rounded text-xs font-bold text-emerald-950 font-mono">
                   - ₹{{ oldGoldDeduction() | number }}
                 </div>
               </div>
@@ -1104,7 +1124,8 @@
             </div>
             <div class="hallmark-symbols-grid">
               <span class="symbol-pill">🔺 BIS Mark</span>
-              <span class="symbol-pill">⭐ {{ selectedKarat() }} ({{ selectedKarat() === '22K' ? '916' : selectedKarat() === '18K' ? '750' : '999' }})</span>
+              <span class="symbol-pill">⭐ {{ selectedKarat() }} ({{ selectedKarat() === '22K' ? '916' : selectedKarat()
+                === '18K' ? '750' : '999' }})</span>
               <span class="symbol-pill">🔬 Assay Lab #104</span>
               <span class="symbol-pill">🏷️ Laser HUID</span>
             </div>
@@ -1117,13 +1138,16 @@
             <div class="flex justify-between items-center pb-2 border-b">
               <div class="font-bold text-sm text-slate-800">Formal Tax Invoice Estimate</div>
               <div class="flex gap-1.5">
-                <button class="btn btn-secondary btn-xs" (click)="openPrintPreview('SHREEJEWEL', 'THERMAL')">🧾 80mm</button>
-                <button class="btn btn-dark btn-xs" (click)="openPrintPreview('SHREEJEWEL', 'A4')">🖨️ A4 Invoice</button>
+                <button class="btn btn-secondary btn-xs" (click)="openPrintPreview('SHREEJEWEL', 'THERMAL')">🧾
+                  80mm</button>
+                <button class="btn btn-dark btn-xs" (click)="openPrintPreview('SHREEJEWEL', 'A4')">🖨️ A4
+                  Invoice</button>
               </div>
             </div>
 
             <div class="flex justify-between text-xs py-1.5">
-              <span>Pure Metal Cost ({{ netGoldWeight() }}g @ ₹{{ currentAppliedRatePerGram() | number:'1.0-0' }}/g):</span>
+              <span>Pure Metal Cost ({{ netGoldWeight() }}g @ ₹{{ currentAppliedRatePerGram() | number:'1.0-0'
+                }}/g):</span>
               <span class="font-semibold font-mono">₹{{ pureMetalAmount() | number }}</span>
             </div>
             <div class="flex justify-between text-xs py-1.5">
@@ -1150,7 +1174,8 @@
             </div>
             }
 
-            <div class="flex justify-between text-base font-extrabold text-amber-900 border-t-2 border-amber-800 pt-3 mt-2">
+            <div
+              class="flex justify-between text-base font-extrabold text-amber-900 border-t-2 border-amber-800 pt-3 mt-2">
               <span>FINAL PAYABLE:</span>
               <span class="text-xl font-mono">₹{{ jewelryGrandTotal() | number }}</span>
             </div>
@@ -1182,12 +1207,14 @@
           <div class="form-grid-3">
             <div class="form-group">
               <label for="loanCollateralGrams" class="form-label">Pledged Gold Wt (g):</label>
-              <input id="loanCollateralGrams" name="loanCollateralGrams" type="number" step="1" class="form-control font-mono" [ngModel]="loanCollateralGrams()"
+              <input id="loanCollateralGrams" name="loanCollateralGrams" type="number" step="1"
+                class="form-control font-mono" [ngModel]="loanCollateralGrams()"
                 (ngModelChange)="loanCollateralGrams.set($event)" />
             </div>
             <div class="form-group">
               <label for="loanPurityKarat" class="form-label">Assayed Purity:</label>
-              <select id="loanPurityKarat" name="loanPurityKarat" class="form-control" [ngModel]="loanPurityKarat()" (ngModelChange)="loanPurityKarat.set($event)">
+              <select id="loanPurityKarat" name="loanPurityKarat" class="form-control" [ngModel]="loanPurityKarat()"
+                (ngModelChange)="loanPurityKarat.set($event)">
                 <option value="22K">22K Standard (91.6%)</option>
                 <option value="24K">24K Bullion (99.9%)</option>
                 <option value="18K">18K Jewellery (75.0%)</option>
@@ -1195,7 +1222,8 @@
             </div>
             <div class="form-group">
               <label for="loanLtvPercent" class="form-label">LTV Ratio (%):</label>
-              <input id="loanLtvPercent" name="loanLtvPercent" type="number" min="40" max="75" class="form-control font-mono" [ngModel]="loanLtvPercent()"
+              <input id="loanLtvPercent" name="loanLtvPercent" type="number" min="40" max="75"
+                class="form-control font-mono" [ngModel]="loanLtvPercent()"
                 (ngModelChange)="loanLtvPercent.set($event)" />
             </div>
           </div>
@@ -1203,12 +1231,14 @@
           <div class="form-grid-2">
             <div class="form-group">
               <label for="loanInterestAnnual" class="form-label">Annual Interest Rate (% p.a.):</label>
-              <input id="loanInterestAnnual" name="loanInterestAnnual" type="number" step="0.5" min="8" max="24" class="form-control font-mono" [ngModel]="loanInterestAnnual()"
+              <input id="loanInterestAnnual" name="loanInterestAnnual" type="number" step="0.5" min="8" max="24"
+                class="form-control font-mono" [ngModel]="loanInterestAnnual()"
                 (ngModelChange)="loanInterestAnnual.set($event)" />
             </div>
             <div class="form-group">
               <label for="loanTenureMonths" class="form-label">Loan Tenure (Months):</label>
-              <select id="loanTenureMonths" name="loanTenureMonths" class="form-control" [ngModel]="loanTenureMonths()" (ngModelChange)="loanTenureMonths.set(+$event)">
+              <select id="loanTenureMonths" name="loanTenureMonths" class="form-control" [ngModel]="loanTenureMonths()"
+                (ngModelChange)="loanTenureMonths.set(+$event)">
                 <option [value]="3">3 Months (Short-Term)</option>
                 <option [value]="6">6 Months (Standard Girvi)</option>
                 <option [value]="12">12 Months (Annual Term)</option>
@@ -1220,7 +1250,8 @@
           <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1.5">
             <div class="font-bold text-slate-800">ShreeJewellers Loan Engine Safeguards (from Backend Spec):</div>
             <div>• <strong>Repayment Waterfall:</strong> Penalty → Accrued Interest → Principal Reduction</div>
-            <div>• <strong>Automated Due Reminders:</strong> SMS/WhatsApp alerts at 7, 3, 1, and 0 days before maturity</div>
+            <div>• <strong>Automated Due Reminders:</strong> SMS/WhatsApp alerts at 7, 3, 1, and 0 days before maturity
+            </div>
             <div>• <strong>KYC Protection:</strong> Aadhaar &amp; PAN masked with AES-256 encryption at rest</div>
           </div>
         </div>
@@ -1260,19 +1291,24 @@
 
           <!-- Active Pledged Gold Loans Ledger -->
           <div class="mt-4 space-y-2">
-            <div class="text-xs font-bold text-slate-700 uppercase">Active Pledged Gold Loans ({{ goldLoans().length }})</div>
+            <div class="text-xs font-bold text-slate-700 uppercase">Active Pledged Gold Loans ({{ goldLoans().length }})
+            </div>
             @for (loan of goldLoans().slice(0, 3); track loan.loanNo) {
             <div class="p-2.5 bg-white border border-amber-200 rounded-lg text-xs">
               <div class="flex justify-between items-center">
-                <strong class="font-mono text-amber-950">{{ loan.loanNo }} ({{ loan.collateralGrams }}g {{ loan.purity }})</strong>
-                <span class="badge text-2xs" [ngClass]="loan.status === 'Active' ? 'badge-emerald' : 'badge-secondary'">{{ loan.status }}</span>
+                <strong class="font-mono text-amber-950">{{ loan.loanNo }} ({{ loan.collateralGrams }}g {{ loan.purity
+                  }})</strong>
+                <span class="badge text-2xs"
+                  [ngClass]="loan.status === 'Active' ? 'badge-emerald' : 'badge-secondary'">{{ loan.status }}</span>
               </div>
               <div class="text-2xs text-slate-600 mt-1 font-mono">
-                Principal: <strong>₹{{ loan.principal | number }}</strong> • Int: ₹{{ loan.monthlyInterest | number }}/mo • Paid: {{ loan.paidMonths }} mo
+                Principal: <strong>₹{{ loan.principal | number }}</strong> • Int: ₹{{ loan.monthlyInterest | number
+                }}/mo • Paid: {{ loan.paidMonths }} mo
               </div>
               @if (loan.status === 'Active') {
               <div class="flex gap-1.5 mt-2">
-                <button class="btn btn-secondary btn-xs" (click)="payGoldLoanInterest(loan.loanNo)">+ Pay 1 Mo Int</button>
+                <button class="btn btn-secondary btn-xs" (click)="payGoldLoanInterest(loan.loanNo)">+ Pay 1 Mo
+                  Int</button>
                 <button class="btn btn-dark btn-xs" (click)="closeGoldLoan(loan.loanNo)">Close Loan</button>
               </div>
               }
@@ -1297,13 +1333,16 @@
           <span class="control-dot dot-green"></span>
         </div>
         <div class="studio-window-title text-white">
-          <strong>MobileHub Pro v20.2</strong> • Dual-IMEI Serial Tracking, 8-Pt Diagnostics, Loyalty &amp; Service Gate Pass
+          <strong>MobileHub Pro v20.2</strong> • Dual-IMEI Serial Tracking, 8-Pt Diagnostics, Loyalty &amp; Service Gate
+          Pass
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button class="sub-mode-pill dark-mode" [class.active]="mobileSubTab() === 'JOBSHEET'" (click)="mobileSubTab.set('JOBSHEET')">
+          <button class="sub-mode-pill dark-mode" [class.active]="mobileSubTab() === 'JOBSHEET'"
+            (click)="mobileSubTab.set('JOBSHEET')">
             🔧 Repair Job-Sheet Desk
           </button>
-          <button class="sub-mode-pill dark-mode" [class.active]="mobileSubTab() === 'TRACKER'" (click)="mobileSubTab.set('TRACKER')">
+          <button class="sub-mode-pill dark-mode" [class.active]="mobileSubTab() === 'TRACKER'"
+            (click)="mobileSubTab.set('TRACKER')">
             📦 Self-Service Tracker &amp; Loyalty
           </button>
           <button class="btn btn-dark btn-sm text-white" (click)="openPrintPreview('MOBILEHUB', 'A4')">
@@ -1399,9 +1438,11 @@
           </div>
 
           <!-- Device Pattern Lock & Passcode Card -->
-          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg mb-4 flex items-center justify-between flex-wrap gap-2">
+          <div
+            class="p-3 bg-slate-50 border border-slate-200 rounded-lg mb-4 flex items-center justify-between flex-wrap gap-2">
             <div>
-              <span class="text-xs font-bold text-slate-700 uppercase block">Security Lock &amp; Diagnostics Bypass</span>
+              <span class="text-xs font-bold text-slate-700 uppercase block">Security Lock &amp; Diagnostics
+                Bypass</span>
               <span class="text-xs text-slate-600">Pattern: <strong>{{ patternCode() }}</strong> &bull; PIN Passcode:
                 <strong class="font-mono text-cyan-800">{{ customerPasscode() }}</strong></span>
             </div>
@@ -1413,23 +1454,31 @@
             <div class="text-xs font-bold text-slate-700 uppercase mb-2">Create New Repair Ticket &amp; Gate Pass:</div>
             <div class="form-grid-2">
               <label for="ticketCustomerName" class="sr-only">Customer Name</label>
-              <input id="ticketCustomerName" name="ticketCustomerName" type="text" class="form-control text-xs" [(ngModel)]="newTicketCustomer" placeholder="Customer Name *" />
+              <input id="ticketCustomerName" name="ticketCustomerName" type="text" class="form-control text-xs"
+                [(ngModel)]="newTicketCustomer" placeholder="Customer Name *" />
               <label for="ticketCustomerMobile" class="sr-only">Customer Mobile</label>
-              <input id="ticketCustomerMobile" name="ticketCustomerMobile" type="text" class="form-control text-xs" [(ngModel)]="newTicketMobile" placeholder="Customer Mobile *" />
+              <input id="ticketCustomerMobile" name="ticketCustomerMobile" type="text" class="form-control text-xs"
+                [(ngModel)]="newTicketMobile" placeholder="Customer Mobile *" />
             </div>
             <div class="form-grid-3 mt-2">
               <label for="ticketDeviceBrand" class="sr-only">Device Brand</label>
-              <input id="ticketDeviceBrand" name="ticketDeviceBrand" type="text" class="form-control text-xs" [(ngModel)]="newTicketBrand" placeholder="Brand (e.g. Apple)" />
+              <input id="ticketDeviceBrand" name="ticketDeviceBrand" type="text" class="form-control text-xs"
+                [(ngModel)]="newTicketBrand" placeholder="Brand (e.g. Apple)" />
               <label for="ticketDeviceModel" class="sr-only">Device Model</label>
-              <input id="ticketDeviceModel" name="ticketDeviceModel" type="text" class="form-control text-xs" [(ngModel)]="newTicketModel" placeholder="Model (e.g. iPhone 15 Pro)" />
+              <input id="ticketDeviceModel" name="ticketDeviceModel" type="text" class="form-control text-xs"
+                [(ngModel)]="newTicketModel" placeholder="Model (e.g. iPhone 15 Pro)" />
               <label for="ticketPrimaryImei" class="sr-only">Primary IMEI</label>
-              <input id="ticketPrimaryImei" name="ticketPrimaryImei" type="text" class="form-control text-xs font-mono" [(ngModel)]="newTicketImei" placeholder="Primary IMEI *" />
+              <input id="ticketPrimaryImei" name="ticketPrimaryImei" type="text" class="form-control text-xs font-mono"
+                [(ngModel)]="newTicketImei" placeholder="Primary IMEI *" />
             </div>
             <div class="form-grid-2 mt-2">
               <label for="ticketSecurityPin" class="sr-only">Device Security Pattern or PIN</label>
-              <input id="ticketSecurityPin" name="ticketSecurityPin" type="text" class="form-control text-xs" [ngModel]="patternCode()" (ngModelChange)="patternCode.set($event)" placeholder="Device Security Pattern / PIN" />
+              <input id="ticketSecurityPin" name="ticketSecurityPin" type="text" class="form-control text-xs"
+                [ngModel]="patternCode()" (ngModelChange)="patternCode.set($event)"
+                placeholder="Device Security Pattern / PIN" />
               <label for="ticketFaultIssue" class="sr-only">Fault Details</label>
-              <input id="ticketFaultIssue" name="ticketFaultIssue" type="text" class="form-control text-xs" [(ngModel)]="newTicketIssue" placeholder="Fault Details (e.g. Shattered Screen)" />
+              <input id="ticketFaultIssue" name="ticketFaultIssue" type="text" class="form-control text-xs"
+                [(ngModel)]="newTicketIssue" placeholder="Fault Details (e.g. Shattered Screen)" />
             </div>
             <button class="btn btn-primary btn-sm w-full mt-3" (click)="createNewRepairTicket()">
               + Create Job-Sheet &amp; Trigger Customer WhatsApp SMS
@@ -1442,8 +1491,9 @@
           <div class="sim-section-heading">Dual-IMEI Warranty &amp; Barcode Scanner</div>
           <div class="flex gap-2">
             <label for="imeiLookupInput" class="sr-only">Enter 15-Digit IMEI</label>
-            <input id="imeiLookupInput" name="imeiLookupInput" type="text" class="form-control font-mono text-xs" [(ngModel)]="searchImei"
-              placeholder="Enter 15-Digit IMEI (e.g. 864920194827104)" (keyup.enter)="testImeiLookup()" />
+            <input id="imeiLookupInput" name="imeiLookupInput" type="text" class="form-control font-mono text-xs"
+              [(ngModel)]="searchImei" placeholder="Enter 15-Digit IMEI (e.g. 864920194827104)"
+              (keyup.enter)="testImeiLookup()" />
             <button class="btn btn-secondary btn-sm" (click)="testImeiLookup()">Verify IMEI</button>
           </div>
 
@@ -1451,7 +1501,8 @@
           <div class="p-2.5 mt-2 rounded-lg text-xs border"
             [ngClass]="imeiLookupResult()!.valid ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'">
             <div class="font-bold">{{ imeiLookupResult()!.device }}</div>
-            <div class="text-2xs mt-0.5">Sold: {{ imeiLookupResult()!.purchaseDate }} &bull; <strong>{{ imeiLookupResult()!.warrantyStatus }}</strong></div>
+            <div class="text-2xs mt-0.5">Sold: {{ imeiLookupResult()!.purchaseDate }} &bull; <strong>{{
+                imeiLookupResult()!.warrantyStatus }}</strong></div>
           </div>
           }
 
@@ -1471,8 +1522,9 @@
             </div>
             <div class="flex justify-between items-center text-emerald-700">
               <label for="mobileAdvanceInput">Advance Deposited (₹):</label>
-              <input id="mobileAdvanceInput" name="mobileAdvanceInput" type="number" class="form-control w-20 text-right font-mono text-xs py-1 px-1.5"
-                [ngModel]="mobileAdvancePaid()" (ngModelChange)="mobileAdvancePaid.set($event)" min="0" />
+              <input id="mobileAdvanceInput" name="mobileAdvanceInput" type="number"
+                class="form-control w-20 text-right font-mono text-xs py-1 px-1.5" [ngModel]="mobileAdvancePaid()"
+                (ngModelChange)="mobileAdvancePaid.set($event)" min="0" />
             </div>
             <div class="border-t-2 border-cyan-400 pt-1 flex justify-between font-black text-sm text-rose-800">
               <span>BALANCE DUE AT DELIVERY:</span>
@@ -1506,7 +1558,8 @@
 
               <div class="flex justify-between text-xs text-slate-600 pt-2 border-t items-center">
                 <span>Est: <strong>₹{{ ticket.estimatedCost }}</strong> (Adv: ₹{{ ticket.advancePaid }})</span>
-                <button class="text-xs text-primary font-bold hover:underline" (click)="openPrintPreview('MOBILEHUB', 'A4')">
+                <button class="text-xs text-primary font-bold hover:underline"
+                  (click)="openPrintPreview('MOBILEHUB', 'A4')">
                   Print Pass ↗
                 </button>
               </div>
@@ -1524,7 +1577,8 @@
               Dear {{ repairTickets()[0]?.customerName || 'Rahul Banerjee' }}, your
               <strong>{{ repairTickets()[0]?.brand }} {{ repairTickets()[0]?.model }}</strong>
               (Job: #{{ repairTickets()[0]?.ticketNo }}) is currently <strong>{{ repairTickets()[0]?.status }}</strong>.
-              Balance Due: ₹{{ (repairTickets()[0]?.estimatedCost || 6000) - (repairTickets()[0]?.advancePaid || 2000) | number }}.
+              Balance Due: ₹{{ (repairTickets()[0]?.estimatedCost || 6000) - (repairTickets()[0]?.advancePaid || 2000) |
+              number }}.
             </p>
             <div class="text-right text-xs opacity-75 mt-1">✓✓ Delivered to Customer WhatsApp</div>
           </div>
@@ -1537,8 +1591,9 @@
           <div class="sim-section-heading">Customer Self-Service Live Repair Status Tracker</div>
           <div class="flex gap-2 mb-4">
             <label for="repairTrackQuery" class="sr-only">Track Job Number or Mobile</label>
-            <input id="repairTrackQuery" name="repairTrackQuery" type="text" class="form-control font-mono text-xs" [ngModel]="trackQuery()"
-              (ngModelChange)="trackQuery.set($event)" placeholder="Enter Job # (e.g. JOB-2026-1092) or Mobile..." />
+            <input id="repairTrackQuery" name="repairTrackQuery" type="text" class="form-control font-mono text-xs"
+              [ngModel]="trackQuery()" (ngModelChange)="trackQuery.set($event)"
+              placeholder="Enter Job # (e.g. JOB-2026-1092) or Mobile..." />
             @for (t of repairTickets(); track t.ticketNo) {
             <button class="btn btn-secondary btn-xs" (click)="trackQuery.set(t.ticketNo)">{{ t.ticketNo }}</button>
             }
@@ -1548,8 +1603,10 @@
             <div class="flex justify-between items-start mb-3">
               <div>
                 <div class="font-mono text-xs text-cyan-800 font-bold">{{ trackedTicket().ticketNo }}</div>
-                <h4 class="text-base font-extrabold text-slate-900">{{ trackedTicket().brand }} {{ trackedTicket().model }}</h4>
-                <div class="text-xs text-slate-500">Customer: {{ trackedTicket().customerName }} &bull; Tech: {{ trackedTicket().technician }}</div>
+                <h4 class="text-base font-extrabold text-slate-900">{{ trackedTicket().brand }} {{ trackedTicket().model
+                  }}</h4>
+                <div class="text-xs text-slate-500">Customer: {{ trackedTicket().customerName }} &bull; Tech: {{
+                  trackedTicket().technician }}</div>
               </div>
               <button class="stage-stepper-btn" (click)="advanceTicketStatus(trackedTicket())">
                 Advance Stage →
@@ -1558,8 +1615,7 @@
 
             <div class="repair-timeline-steps">
               @for (stage of repairStageOrder; track stage; let idx = $index) {
-              <div class="timeline-step"
-                [class.completed]="idx <= getRepairStageIndex(trackedTicket().status)">
+              <div class="timeline-step" [class.completed]="idx <= getRepairStageIndex(trackedTicket().status)">
                 <div class="step-dot">{{ idx + 1 }}</div>
                 <div class="step-label">{{ stage }}</div>
               </div>
@@ -1572,8 +1628,8 @@
           <div class="sim-section-heading">MobileHub 4-Tier Customer Loyalty Program</div>
           <div class="flex gap-2 flex-wrap mb-3">
             @for (tier of ['Bronze (1x)', 'Silver (1.25x)', 'Gold (1.5x)', 'Platinum (2x)']; track tier) {
-            <button class="preset-pill" [class.active]="loyaltyTier() === tier"
-              (click)="loyaltyTier.set($any(tier))">{{ tier }}</button>
+            <button class="preset-pill" [class.active]="loyaltyTier() === tier" (click)="loyaltyTier.set($any(tier))">{{
+              tier }}</button>
             }
           </div>
 
@@ -1582,7 +1638,8 @@
               <span class="font-bold text-slate-800">Active Customer Tier:</span>
               <span class="badge badge-amber">{{ loyaltyTier() }}</span>
             </div>
-            <p class="text-slate-600">Customers earn multiplier reward points across both Smartphone Retail Sales &amp; Repair Service bills, plus Wishlist Price-Drop alerts and Verified Buyer Reviews.</p>
+            <p class="text-slate-600">Customers earn multiplier reward points across both Smartphone Retail Sales &amp;
+              Repair Service bills, plus Wishlist Price-Drop alerts and Verified Buyer Reviews.</p>
           </div>
         </div>
       </div>
@@ -1605,13 +1662,16 @@
           <strong>EduManage Pro v20.1</strong> • Fees, Student ID Cards, RFID Attendance &amp; Exam Report Cards
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button class="sub-mode-pill dark-mode" [class.active]="eduSubTab() === 'FEES'" (click)="eduSubTab.set('FEES')">
+          <button class="sub-mode-pill dark-mode" [class.active]="eduSubTab() === 'FEES'"
+            (click)="eduSubTab.set('FEES')">
             💳 Fee Counter
           </button>
-          <button class="sub-mode-pill dark-mode" [class.active]="eduSubTab() === 'ID_ATTENDANCE'" (click)="eduSubTab.set('ID_ATTENDANCE')">
+          <button class="sub-mode-pill dark-mode" [class.active]="eduSubTab() === 'ID_ATTENDANCE'"
+            (click)="eduSubTab.set('ID_ATTENDANCE')">
             🪪 ID Card &amp; Attendance
           </button>
-          <button class="sub-mode-pill dark-mode" [class.active]="eduSubTab() === 'EXAM'" (click)="eduSubTab.set('EXAM')">
+          <button class="sub-mode-pill dark-mode" [class.active]="eduSubTab() === 'EXAM'"
+            (click)="eduSubTab.set('EXAM')">
             📊 Exam Report Card
           </button>
           <button class="btn btn-emerald btn-sm" (click)="openPrintPreview('EDUMANAGE', 'A4')">
@@ -1637,8 +1697,8 @@
           <div class="form-grid-3">
             <div class="form-group">
               <label for="eduStudentName" class="form-label">Student Full Name:</label>
-              <input id="eduStudentName" name="eduStudentName" type="text" class="form-control" [ngModel]="eduStudentName()"
-                (ngModelChange)="eduStudentName.set($event)" />
+              <input id="eduStudentName" name="eduStudentName" type="text" class="form-control"
+                [ngModel]="eduStudentName()" (ngModelChange)="eduStudentName.set($event)" />
             </div>
             <div class="form-group">
               <label for="eduRollNo" class="form-label">Roll Number:</label>
@@ -1647,15 +1707,16 @@
             </div>
             <div class="form-group">
               <label for="eduClassGrade" class="form-label">Class &amp; Section:</label>
-              <input id="eduClassGrade" name="eduClassGrade" type="text" class="form-control" [ngModel]="eduClassGrade()"
-                (ngModelChange)="eduClassGrade.set($event)" />
+              <input id="eduClassGrade" name="eduClassGrade" type="text" class="form-control"
+                [ngModel]="eduClassGrade()" (ngModelChange)="eduClassGrade.set($event)" />
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="form-group">
               <label for="eduFeeQuarter" class="form-label">Fee Term / Quarter:</label>
-              <select id="eduFeeQuarter" name="eduFeeQuarter" class="form-control" [ngModel]="selectedQuarter()" (ngModelChange)="selectedQuarter.set($event)">
+              <select id="eduFeeQuarter" name="eduFeeQuarter" class="form-control" [ngModel]="selectedQuarter()"
+                (ngModelChange)="selectedQuarter.set($event)">
                 <option value="Q1 (Apr - Jun)">Q1 (Apr - Jun) • Session Start</option>
                 <option value="Q2 (Jul - Sep)">Q2 (Jul - Sep) • Mid-Term</option>
                 <option value="Q3 (Oct - Dec)">Q3 (Oct - Dec) • Current Quarter</option>
@@ -1664,7 +1725,8 @@
             </div>
             <div class="form-group">
               <label for="eduBusRoute" class="form-label">Assigned Bus Route:</label>
-              <select id="eduBusRoute" name="eduBusRoute" class="form-control" [ngModel]="eduBusRoute()" (ngModelChange)="eduBusRoute.set($event)">
+              <select id="eduBusRoute" name="eduBusRoute" class="form-control" [ngModel]="eduBusRoute()"
+                (ngModelChange)="eduBusRoute.set($event)">
                 <option value="Route 04 (Newtown Action Area 1 & 2)">Route 04 (Newtown Action Area 1 &amp; 2)</option>
                 <option value="Route 12 (Salt Lake Sector 1 & 5)">Route 12 (Salt Lake Sector 1 &amp; 5)</option>
                 <option value="Route 07 (Rajarhat Chinar Park)">Route 07 (Rajarhat Chinar Park)</option>
@@ -1683,7 +1745,8 @@
               <div class="text-2xs text-slate-500 mt-0.5">Core academic instruction &amp; curriculum</div>
             </div>
 
-            <div class="fee-head-card" [class.active]="eduFeeHeads()['transport']" (click)="toggleEduFeeHead('transport')">
+            <div class="fee-head-card" [class.active]="eduFeeHeads()['transport']"
+              (click)="toggleEduFeeHead('transport')">
               <div class="flex justify-between items-center">
                 <span class="font-bold text-xs">🚌 GPS AC Transport Service</span>
                 <span class="font-mono font-bold">₹{{ eduTransportFee() }}</span>
@@ -1720,7 +1783,8 @@
           <div class="form-group">
             <label for="eduScholarshipRange" class="form-label flex justify-between">
               <span>Scholarship / Management Concession:</span>
-              <strong class="text-purple-700">{{ eduScholarshipPercent() }}% Applied (- ₹{{ eduScholarshipDeduction() | number }})</strong>
+              <strong class="text-purple-700">{{ eduScholarshipPercent() }}% Applied (- ₹{{ eduScholarshipDeduction() |
+                number }})</strong>
             </label>
             <div class="flex items-center gap-2 mb-2 flex-wrap">
               <button class="btn btn-secondary btn-xs" (click)="eduScholarshipPercent.set(0)">0% Standard</button>
@@ -1729,15 +1793,17 @@
               <button class="btn btn-secondary btn-xs" (click)="eduScholarshipPercent.set(25)">25% Sports</button>
               <button class="btn btn-secondary btn-xs" (click)="eduScholarshipPercent.set(50)">50% Freeship</button>
             </div>
-            <input id="eduScholarshipRange" name="eduScholarshipRange" type="range" min="0" max="50" step="5" [ngModel]="eduScholarshipPercent()"
-              (ngModelChange)="eduScholarshipPercent.set($event)" />
+            <input id="eduScholarshipRange" name="eduScholarshipRange" type="range" min="0" max="50" step="5"
+              [ngModel]="eduScholarshipPercent()" (ngModelChange)="eduScholarshipPercent.set($event)" />
           </div>
 
-          <div class="p-4 bg-purple-50 border border-purple-200 rounded-lg flex justify-between items-center flex-wrap gap-2">
+          <div
+            class="p-4 bg-purple-50 border border-purple-200 rounded-lg flex justify-between items-center flex-wrap gap-2">
             <div>
               <span class="text-xs text-purple-600 font-bold uppercase block">Net Quarterly Fee Payable</span>
               <span class="text-2xl font-bold font-mono text-purple-950">₹{{ eduTotalFee() | number }}</span>
-              <span class="text-2xs text-slate-500 block">Gross: ₹{{ eduGrossFee() | number }} &bull; Rebate: -₹{{ eduScholarshipDeduction() | number }}</span>
+              <span class="text-2xs text-slate-500 block">Gross: ₹{{ eduGrossFee() | number }} &bull; Rebate: -₹{{
+                eduScholarshipDeduction() | number }}</span>
             </div>
             <button class="btn btn-primary btn-sm" (click)="openPrintPreview('EDUMANAGE', 'A4')">
               📄 Open Official A4 Receipt
@@ -1750,7 +1816,8 @@
           <div class="preview-panel-header">
             <span class="font-bold text-sm text-slate-800">Official Student Fee Slip</span>
             <div class="flex gap-2">
-              <button class="btn btn-secondary btn-sm" (click)="openPrintPreview('EDUMANAGE', 'A4')">🖨️ Full A4</button>
+              <button class="btn btn-secondary btn-sm" (click)="openPrintPreview('EDUMANAGE', 'A4')">🖨️ Full
+                A4</button>
               <button class="btn btn-whatsapp btn-sm" (click)="shareReceiptViaWhatsApp()">WhatsApp</button>
             </div>
           </div>
@@ -1832,13 +1899,17 @@
             @for (qtr of ['Q1 (Apr - Jun)', 'Q2 (Jul - Sep)', 'Q3 (Oct - Dec)', 'Q4 (Jan - Mar)']; track qtr) {
             <div class="p-2 rounded border"
               [ngClass]="eduPaidQuarters()[qtr] ? 'bg-emerald-50 border-emerald-200' : qtr === selectedQuarter() ? 'bg-purple-100 border-purple-300' : 'bg-slate-50 border-slate-200'">
-              <div class="font-bold" [ngClass]="eduPaidQuarters()[qtr] ? 'text-emerald-800' : 'text-slate-800'">{{ qtr }}</div>
+              <div class="font-bold" [ngClass]="eduPaidQuarters()[qtr] ? 'text-emerald-800' : 'text-slate-800'">{{ qtr
+                }}</div>
               @if (eduPaidQuarters()[qtr]) {
-              <div class="text-slate-600 text-2xs">₹{{ eduPaidQuarters()[qtr].amount | number }} • <span class="badge badge-emerald text-2xs">PAID ({{ eduPaidQuarters()[qtr].voucher }})</span></div>
+              <div class="text-slate-600 text-2xs">₹{{ eduPaidQuarters()[qtr].amount | number }} • <span
+                  class="badge badge-emerald text-2xs">PAID ({{ eduPaidQuarters()[qtr].voucher }})</span></div>
               } @else if (qtr === selectedQuarter()) {
-              <div class="text-slate-700 text-2xs">₹{{ eduTotalFee() | number }} • <span class="badge badge-purple text-2xs">DUE NOW</span></div>
+              <div class="text-slate-700 text-2xs">₹{{ eduTotalFee() | number }} • <span
+                  class="badge badge-purple text-2xs">DUE NOW</span></div>
               } @else {
-              <div class="text-slate-500 text-2xs">₹{{ eduTotalFee() | number }} • <span class="badge badge-secondary text-2xs">UPCOMING</span></div>
+              <div class="text-slate-500 text-2xs">₹{{ eduTotalFee() | number }} • <span
+                  class="badge badge-secondary text-2xs">UPCOMING</span></div>
               }
             </div>
             }
@@ -1854,20 +1925,25 @@
             <div class="flex justify-between items-center">
               <div>
                 <div class="font-bold text-sm text-slate-900">{{ eduStudentName() }} ({{ eduRollNo() }})</div>
-                <div class="text-xs text-slate-500">{{ eduClassGrade() }} &bull; Attendance Avg: <strong>{{ eduAttendancePercent() }}%</strong></div>
+                <div class="text-xs text-slate-500">{{ eduClassGrade() }} &bull; Attendance Avg: <strong>{{
+                    eduAttendancePercent() }}%</strong></div>
               </div>
-              <span class="badge" [ngClass]="eduAttendanceStatus() === 'Present' ? 'badge-emerald' : eduAttendanceStatus() === 'Late' ? 'badge-amber' : 'badge-rose'">
+              <span class="badge"
+                [ngClass]="eduAttendanceStatus() === 'Present' ? 'badge-emerald' : eduAttendanceStatus() === 'Late' ? 'badge-amber' : 'badge-rose'">
                 {{ eduAttendanceStatus() }}
               </span>
             </div>
 
             <div class="flex gap-2 flex-wrap pt-2">
-              <button class="btn btn-sm" [class.btn-primary]="eduAttendanceStatus() === 'Present'" [class.btn-secondary]="eduAttendanceStatus() !== 'Present'"
-                (click)="markAttendance('Present')">✓ Mark Present</button>
-              <button class="btn btn-sm" [class.btn-gold]="eduAttendanceStatus() === 'Late'" [class.btn-secondary]="eduAttendanceStatus() !== 'Late'"
-                (click)="markAttendance('Late')">⏰ Mark Late</button>
-              <button class="btn btn-sm" [class.btn-dark]="eduAttendanceStatus() === 'Absent'" [class.btn-secondary]="eduAttendanceStatus() !== 'Absent'"
-                (click)="markAttendance('Absent')">✕ Mark Absent (Trigger SMS)</button>
+              <button class="btn btn-sm" [class.btn-primary]="eduAttendanceStatus() === 'Present'"
+                [class.btn-secondary]="eduAttendanceStatus() !== 'Present'" (click)="markAttendance('Present')">✓ Mark
+                Present</button>
+              <button class="btn btn-sm" [class.btn-gold]="eduAttendanceStatus() === 'Late'"
+                [class.btn-secondary]="eduAttendanceStatus() !== 'Late'" (click)="markAttendance('Late')">⏰ Mark
+                Late</button>
+              <button class="btn btn-sm" [class.btn-dark]="eduAttendanceStatus() === 'Absent'"
+                [class.btn-secondary]="eduAttendanceStatus() !== 'Absent'" (click)="markAttendance('Absent')">✕ Mark
+                Absent (Trigger SMS)</button>
             </div>
           </div>
 
@@ -1878,7 +1954,8 @@
             </div>
             <p class="text-xs mt-1">
               Dear Parent, your ward <strong>{{ eduStudentName() }}</strong> ({{ eduClassGrade() }}) has been marked
-              <strong>{{ eduAttendanceStatus().toUpperCase() }}</strong> for today's morning assembly at St. Xavier's Convent Academy.
+              <strong>{{ eduAttendanceStatus().toUpperCase() }}</strong> for today's morning assembly at St. Xavier's
+              Convent Academy.
             </p>
           </div>
         </div>
@@ -1896,7 +1973,9 @@
                 <div class="text-sm font-black text-purple-950">{{ eduStudentName() }}</div>
                 <div>Roll No: <strong class="font-mono">{{ eduRollNo() }}</strong></div>
                 <div>Class: <strong>{{ eduClassGrade() }}</strong></div>
-                <div>Blood Group: <strong class="text-rose-700">{{ eduBloodGroup() }}</strong> &bull; Transport: <strong>{{ eduFeeHeads()['transport'] ? 'Bus ' + eduBusRoute().slice(0,8) : 'Self' }}</strong></div>
+                <div>Blood Group: <strong class="text-rose-700">{{ eduBloodGroup() }}</strong> &bull; Transport:
+                  <strong>{{ eduFeeHeads()['transport'] ? 'Bus ' + eduBusRoute().slice(0,8) : 'Self' }}</strong>
+                </div>
                 <div>Emergency Ph: <strong>+91 {{ eduParentPhone() }}</strong></div>
               </div>
             </div>
@@ -1918,8 +1997,8 @@
                 <label [attr.for]="'examMark-' + idx" class="text-slate-800">{{ subj.name }}</label>
                 <span class="font-mono text-purple-800">{{ subj.obtained }} / {{ subj.max }}</span>
               </div>
-              <input [id]="'examMark-' + idx" [name]="'examMark-' + idx" type="range" min="25" max="100" [ngModel]="subj.obtained"
-                (ngModelChange)="updateExamMark(subj.name, $event)" />
+              <input [id]="'examMark-' + idx" [name]="'examMark-' + idx" type="range" min="25" max="100"
+                [ngModel]="subj.obtained" (ngModelChange)="updateExamMark(subj.name, $event)" />
             </div>
             }
           </div>
@@ -1929,7 +2008,8 @@
           <div class="sim-section-heading">Live Academic Report Card Summary</div>
           <div class="fee-voucher-slip space-y-2 text-xs">
             <div class="text-center font-black text-purple-950 text-sm">ANNUAL PROGRESS REPORT CARD</div>
-            <div class="text-center text-slate-500 text-2xs">{{ eduStudentName() }} &bull; {{ eduRollNo() }} &bull; {{ eduClassGrade() }}</div>
+            <div class="text-center text-slate-500 text-2xs">{{ eduStudentName() }} &bull; {{ eduRollNo() }} &bull; {{
+              eduClassGrade() }}</div>
             <div class="receipt-divider"></div>
             @for (subj of eduExamSubjects(); track subj.name) {
             <div class="flex justify-between py-1">
@@ -1979,7 +2059,8 @@
       </div>
 
       <!-- Doctor & Prescription Verification Banner -->
-      <div class="px-4 py-2 bg-rose-900/10 border-b border-rose-200 flex justify-between items-center text-xs flex-wrap gap-2">
+      <div
+        class="px-4 py-2 bg-rose-900/10 border-b border-rose-200 flex justify-between items-center text-xs flex-wrap gap-2">
         <div>
           <strong class="text-rose-950">Rx Doctor:</strong> <span class="text-slate-800">{{ doctorName() }}</span>
         </div>
@@ -2041,7 +2122,8 @@
                   </td>
                   <td class="text-right font-bold font-mono">₹{{ getPharmaLinePrice(item).toFixed(2) }}</td>
                   <td class="text-right">
-                    <button class="text-rose-600 font-bold hover:underline" (click)="removeMedFromPharmaCart(item.id)">✕</button>
+                    <button class="text-rose-600 font-bold hover:underline"
+                      (click)="removeMedFromPharmaCart(item.id)">✕</button>
                   </td>
                 </tr>
                 }
@@ -2056,20 +2138,24 @@
               <span class="text-xs text-slate-500">Quick salts:</span>
             </label>
             <div class="flex items-center gap-2 mb-2 flex-wrap">
-              <button class="btn btn-secondary btn-xs" (click)="pharmaSearchQuery.set('Paracetamol 650')">💊 Paracetamol 650</button>
-              <button class="btn btn-secondary btn-xs" (click)="pharmaSearchQuery.set('Azithromycin 500')">💊 Azithromycin 500</button>
-              <button class="btn btn-secondary btn-xs" (click)="pharmaSearchQuery.set('Pantoprazole')">💊 Pantoprazole 40</button>
+              <button class="btn btn-secondary btn-xs" (click)="pharmaSearchQuery.set('Paracetamol 650')">💊 Paracetamol
+                650</button>
+              <button class="btn btn-secondary btn-xs" (click)="pharmaSearchQuery.set('Azithromycin 500')">💊
+                Azithromycin 500</button>
+              <button class="btn btn-secondary btn-xs" (click)="pharmaSearchQuery.set('Pantoprazole')">💊 Pantoprazole
+                40</button>
             </div>
             <div class="input-icon-wrapper">
               <span class="input-icon">🔍</span>
-              <input id="pharmaSaltSearch" name="pharmaSaltSearch" type="text" class="form-control" [ngModel]="pharmaSearchQuery()"
-                (ngModelChange)="pharmaSearchQuery.set($event)"
+              <input id="pharmaSaltSearch" name="pharmaSaltSearch" type="text" class="form-control"
+                [ngModel]="pharmaSearchQuery()" (ngModelChange)="pharmaSearchQuery.set($event)"
                 placeholder="Search e.g. Paracetamol, Azithromycin, Pantoprazole..." />
             </div>
           </div>
 
           @if (substituteAlert()) {
-          <div class="p-2.5 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-lg text-xs mb-3 flex items-center justify-between font-semibold">
+          <div
+            class="p-2.5 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-lg text-xs mb-3 flex items-center justify-between font-semibold">
             <span>{{ substituteAlert() }}</span>
             <span class="badge badge-emerald">Savings Unlocked</span>
           </div>
@@ -2082,7 +2168,8 @@
               <span class="badge badge-rose text-2xs">Prescription Grounding</span>
             </div>
             <div class="font-bold text-base text-slate-900 mt-1">{{ filteredMolecule().saltName }}</div>
-            <div class="text-xs text-slate-600 mt-0.5">Prescribed Brand: <strong>{{ filteredMolecule().prescribedBrand }}</strong> (MRP ₹{{ filteredMolecule().prescribedPrice }})</div>
+            <div class="text-xs text-slate-600 mt-0.5">Prescribed Brand: <strong>{{ filteredMolecule().prescribedBrand
+                }}</strong> (MRP ₹{{ filteredMolecule().prescribedPrice }})</div>
           </div>
 
           <div class="quick-add-label mt-3">AVAILABLE BRAND &amp; JAN AUSHADHI GENERIC ALTERNATIVES:</div>
@@ -2102,17 +2189,20 @@
                 <tr>
                   <td>
                     <strong>{{ alt.brand }}</strong>
-                    @if (alt.price < filteredMolecule().prescribedPrice) {
-                    <span class="badge badge-emerald text-3xs ml-1">Saves ₹{{ (filteredMolecule().prescribedPrice - alt.price).toFixed(0) }}</span>
-                    }
+                    @if (alt.price < filteredMolecule().prescribedPrice) { <span
+                      class="badge badge-emerald text-3xs ml-1">Saves ₹{{ (filteredMolecule().prescribedPrice -
+                      alt.price).toFixed(0) }}</span>
+                      }
                   </td>
                   <td class="font-bold text-emerald-700 font-mono">₹{{ alt.price }}</td>
                   <td>
-                    <span class="badge" [ngClass]="alt.status === 'Safe' ? 'badge-emerald' : 'badge-amber'">{{ alt.expiry }}</span>
+                    <span class="badge" [ngClass]="alt.status === 'Safe' ? 'badge-emerald' : 'badge-amber'">{{
+                      alt.expiry }}</span>
                   </td>
                   <td><span class="mono">{{ alt.rack }}</span></td>
                   <td>
-                    <button class="btn btn-secondary btn-xs" (click)="substituteGeneric(alt.brand, alt.price, alt.batch, alt.expiry, alt.rack)">
+                    <button class="btn btn-secondary btn-xs"
+                      (click)="substituteGeneric(alt.brand, alt.price, alt.batch, alt.expiry, alt.rack)">
                       Dispense
                     </button>
                   </td>
@@ -2128,8 +2218,10 @@
           <div class="preview-panel-header">
             <span class="font-bold text-sm text-slate-800">Retail Cash Memo Breakdown</span>
             <div class="flex gap-1.5">
-              <button class="btn btn-secondary btn-xs" (click)="openPrintPreview('PHARMASHOP', 'THERMAL')">🧾 80mm</button>
-              <button class="btn btn-emerald btn-xs" (click)="openPrintPreview('PHARMASHOP', 'A4')">🖨️ A4 Invoice</button>
+              <button class="btn btn-secondary btn-xs" (click)="openPrintPreview('PHARMASHOP', 'THERMAL')">🧾
+                80mm</button>
+              <button class="btn btn-emerald btn-xs" (click)="openPrintPreview('PHARMASHOP', 'A4')">🖨️ A4
+                Invoice</button>
             </div>
           </div>
 
@@ -2191,8 +2283,8 @@
                     }
                   </td>
                   <td>
-                    <button class="btn btn-xs" [class.btn-secondary]="b.status !== 'Expired'" [class.btn-dark]="b.status === 'Expired'"
-                      (click)="dispenseFromBatch(b)">
+                    <button class="btn btn-xs" [class.btn-secondary]="b.status !== 'Expired'"
+                      [class.btn-dark]="b.status === 'Expired'" (click)="dispenseFromBatch(b)">
                       {{ b.status === 'Expired' ? 'Test Block' : '+ Add' }}
                     </button>
                   </td>
@@ -2270,7 +2362,7 @@
             [class.bubble-ai]="msg.sender === 'assistant'">
             <div class="chat-text">
               @for (seg of formatChatText(msg.text); track $index) {
-                @if (seg.bold) { <strong>{{ seg.text }}</strong> } @else { {{ seg.text }} }
+              @if (seg.bold) { <strong>{{ seg.text }}</strong> } @else { {{ seg.text }} }
               }
             </div>
             <div class="chat-timestamp">{{ msg.timestamp }}</div>
@@ -2359,17 +2451,19 @@
         <!-- Base Application Visual Radio Cards -->
         <div class="base-app-selector-grid">
           <label for="baseApp-BILLEASE" class="base-app-tile" [class.active]="quoteBaseApp() === 'BILLEASE'">
-            <input id="baseApp-BILLEASE" type="radio" name="baseApp" value="BILLEASE" [ngModel]="quoteBaseApp()" (ngModelChange)="selectQuoteApp($event)" />
+            <input id="baseApp-BILLEASE" type="radio" name="baseApp" value="BILLEASE" [ngModel]="quoteBaseApp()"
+              (ngModelChange)="selectQuoteApp($event)" />
             <div class="tile-icon">🧾</div>
             <div class="tile-content">
               <strong>BillEase Pro</strong>
               <span>Retail POS, Barcodes & GST</span>
             </div>
-              <span class="tile-badge">₹34,999</span>
+            <span class="tile-badge">₹34,999</span>
           </label>
 
           <label for="baseApp-SHREEJEWEL" class="base-app-tile" [class.active]="quoteBaseApp() === 'SHREEJEWEL'">
-            <input id="baseApp-SHREEJEWEL" type="radio" name="baseApp" value="SHREEJEWEL" [ngModel]="quoteBaseApp()" (ngModelChange)="selectQuoteApp($event)" />
+            <input id="baseApp-SHREEJEWEL" type="radio" name="baseApp" value="SHREEJEWEL" [ngModel]="quoteBaseApp()"
+              (ngModelChange)="selectQuoteApp($event)" />
             <div class="tile-icon">💎</div>
             <div class="tile-content">
               <strong>ShreeJewellers ERP</strong>
@@ -2379,7 +2473,8 @@
           </label>
 
           <label for="baseApp-MOBILEHUB" class="base-app-tile" [class.active]="quoteBaseApp() === 'MOBILEHUB'">
-            <input id="baseApp-MOBILEHUB" type="radio" name="baseApp" value="MOBILEHUB" [ngModel]="quoteBaseApp()" (ngModelChange)="selectQuoteApp($event)" />
+            <input id="baseApp-MOBILEHUB" type="radio" name="baseApp" value="MOBILEHUB" [ngModel]="quoteBaseApp()"
+              (ngModelChange)="selectQuoteApp($event)" />
             <div class="tile-icon">📱</div>
             <div class="tile-content">
               <strong>MobileHub Pro</strong>
@@ -2389,7 +2484,8 @@
           </label>
 
           <label for="baseApp-EDUMANAGE" class="base-app-tile" [class.active]="quoteBaseApp() === 'EDUMANAGE'">
-            <input id="baseApp-EDUMANAGE" type="radio" name="baseApp" value="EDUMANAGE" [ngModel]="quoteBaseApp()" (ngModelChange)="selectQuoteApp($event)" />
+            <input id="baseApp-EDUMANAGE" type="radio" name="baseApp" value="EDUMANAGE" [ngModel]="quoteBaseApp()"
+              (ngModelChange)="selectQuoteApp($event)" />
             <div class="tile-icon">🎓</div>
             <div class="tile-content">
               <strong>EduManage Pro</strong>
@@ -2399,7 +2495,8 @@
           </label>
 
           <label for="baseApp-PHARMASHOP" class="base-app-tile" [class.active]="quoteBaseApp() === 'PHARMASHOP'">
-            <input id="baseApp-PHARMASHOP" type="radio" name="baseApp" value="PHARMASHOP" [ngModel]="quoteBaseApp()" (ngModelChange)="selectQuoteApp($event)" />
+            <input id="baseApp-PHARMASHOP" type="radio" name="baseApp" value="PHARMASHOP" [ngModel]="quoteBaseApp()"
+              (ngModelChange)="selectQuoteApp($event)" />
             <div class="tile-icon">💊</div>
             <div class="tile-content">
               <strong>PharmaShop</strong>
@@ -2409,7 +2506,8 @@
           </label>
 
           <label for="baseApp-CUSTOM" class="base-app-tile" [class.active]="quoteBaseApp() === 'CUSTOM'">
-            <input id="baseApp-CUSTOM" type="radio" name="baseApp" value="CUSTOM" [ngModel]="quoteBaseApp()" (ngModelChange)="selectQuoteApp($event)" />
+            <input id="baseApp-CUSTOM" type="radio" name="baseApp" value="CUSTOM" [ngModel]="quoteBaseApp()"
+              (ngModelChange)="selectQuoteApp($event)" />
             <div class="tile-icon">⚙️</div>
             <div class="tile-content">
               <strong>Custom Shop / Hotel / Restaurant</strong>
@@ -2430,19 +2528,23 @@
 
         <div class="deployment-cards-grid">
           <label for="deploy-cloud" class="deploy-card" [class.active]="quoteDeployment() === 'Cloud SaaS'">
-            <input id="deploy-cloud" type="radio" name="deployMode" value="Cloud SaaS" [ngModel]="quoteDeployment()" (ngModelChange)="quoteDeployment.set($event)" />
+            <input id="deploy-cloud" type="radio" name="deployMode" value="Cloud SaaS" [ngModel]="quoteDeployment()"
+              (ngModelChange)="quoteDeployment.set($event)" />
             <div class="deploy-card-title">Cloud SaaS</div>
             <div class="deploy-card-desc">Cloud hosted, automatic daily backups, accessible on phone/PC.</div>
           </label>
 
-          <label for="deploy-onprem" class="deploy-card" [class.active]="quoteDeployment() === 'On-Premise Windows/IIS'">
-            <input id="deploy-onprem" type="radio" name="deployMode" value="On-Premise Windows/IIS" [ngModel]="quoteDeployment()" (ngModelChange)="quoteDeployment.set($event)" />
+          <label for="deploy-onprem" class="deploy-card"
+            [class.active]="quoteDeployment() === 'On-Premise Windows/IIS'">
+            <input id="deploy-onprem" type="radio" name="deployMode" value="On-Premise Windows/IIS"
+              [ngModel]="quoteDeployment()" (ngModelChange)="quoteDeployment.set($event)" />
             <div class="deploy-card-title">On-Premise (Windows/IIS)</div>
             <div class="deploy-card-desc">Runs entirely on local shop PC or local office LAN without internet.</div>
           </label>
 
           <label for="deploy-hybrid" class="deploy-card" [class.active]="quoteDeployment() === 'Hybrid'">
-            <input id="deploy-hybrid" type="radio" name="deployMode" value="Hybrid" [ngModel]="quoteDeployment()" (ngModelChange)="quoteDeployment.set($event)" />
+            <input id="deploy-hybrid" type="radio" name="deployMode" value="Hybrid" [ngModel]="quoteDeployment()"
+              (ngModelChange)="quoteDeployment.set($event)" />
             <div class="deploy-card-title">Hybrid Multi-Store</div>
             <div class="deploy-card-desc">Local offline billing counters with real-time central cloud sync.</div>
           </label>
@@ -2453,7 +2555,8 @@
           <div class="step-num">3</div>
           <div>
             <h3 class="text-base font-bold text-slate-900">Counters, Branches &amp; Static / Dynamic Pages</h3>
-            <p class="text-xs text-slate-500">Base includes {{ activeQuotePricingRates().includedStaticPages }} Static &amp; {{ activeQuotePricingRates().includedDynamicPages }} Dynamic pages. Add extra pages below.</p>
+            <p class="text-xs text-slate-500">Base includes {{ activeQuotePricingRates().includedStaticPages }} Static
+              &amp; {{ activeQuotePricingRates().includedDynamicPages }} Dynamic pages. Add extra pages below.</p>
           </div>
         </div>
 
@@ -2477,7 +2580,8 @@
           </div>
 
           <div class="scale-box">
-            <div class="form-label">Extra Static Pages (₹{{ activeQuotePricingRates().extraStaticPagePrice | number }}/pg):</div>
+            <div class="form-label">Extra Static Pages (₹{{ activeQuotePricingRates().extraStaticPagePrice | number
+              }}/pg):</div>
             <div class="counter-stepper w-full">
               <button class="counter-btn" (click)="changeStaticPages(-1)">-</button>
               <span class="counter-display flex-1">+{{ quoteExtraStaticPages() }} Static</span>
@@ -2486,7 +2590,8 @@
           </div>
 
           <div class="scale-box">
-            <div class="form-label">Extra Dynamic API Pages (₹{{ activeQuotePricingRates().extraDynamicPagePrice | number }}/pg):</div>
+            <div class="form-label">Extra Dynamic API Pages (₹{{ activeQuotePricingRates().extraDynamicPagePrice |
+              number }}/pg):</div>
             <div class="counter-stepper w-full">
               <button class="counter-btn" (click)="changeDynamicPages(-1)">-</button>
               <span class="counter-display flex-1">+{{ quoteExtraDynamicPages() }} Dynamic</span>
@@ -2506,18 +2611,24 @@
 
         <div class="deployment-cards-grid mb-4">
           <label for="custom-none" class="deploy-card" [class.active]="quoteCustomizationTier() === 'None'">
-            <input id="custom-none" type="radio" name="customTier" value="None" [ngModel]="quoteCustomizationTier()" (ngModelChange)="quoteCustomizationTier.set($event)" />
+            <input id="custom-none" type="radio" name="customTier" value="None" [ngModel]="quoteCustomizationTier()"
+              (ngModelChange)="quoteCustomizationTier.set($event)" />
             <div class="deploy-card-title">Standard Turnkey (₹0)</div>
             <div class="deploy-card-desc">Out-of-the-box standard configuration without custom changes.</div>
           </label>
-          <label for="custom-branding" class="deploy-card" [class.active]="quoteCustomizationTier() === 'UI & Invoice Branding'">
-            <input id="custom-branding" type="radio" name="customTier" value="UI & Invoice Branding" [ngModel]="quoteCustomizationTier()" (ngModelChange)="quoteCustomizationTier.set($event)" />
+          <label for="custom-branding" class="deploy-card"
+            [class.active]="quoteCustomizationTier() === 'UI & Invoice Branding'">
+            <input id="custom-branding" type="radio" name="customTier" value="UI & Invoice Branding"
+              [ngModel]="quoteCustomizationTier()" (ngModelChange)="quoteCustomizationTier.set($event)" />
             <div class="deploy-card-title">Branding &amp; Prints (+₹8,000)</div>
             <div class="deploy-card-desc">Shop logo, custom GST thermal/A4 headers &amp; color theme branding.</div>
           </label>
-          <label for="custom-modules" class="deploy-card" [class.active]="quoteCustomizationTier() === 'Custom Workflow Modules'">
-            <input id="custom-modules" type="radio" name="customTier" value="Custom Workflow Modules" [ngModel]="quoteCustomizationTier()" (ngModelChange)="quoteCustomizationTier.set($event)" />
-            <div class="deploy-card-title">Custom Modules (+₹{{ activeQuotePricingRates().customizationStartingFrom * 2 | number }})</div>
+          <label for="custom-modules" class="deploy-card"
+            [class.active]="quoteCustomizationTier() === 'Custom Workflow Modules'">
+            <input id="custom-modules" type="radio" name="customTier" value="Custom Workflow Modules"
+              [ngModel]="quoteCustomizationTier()" (ngModelChange)="quoteCustomizationTier.set($event)" />
+            <div class="deploy-card-title">Custom Modules (+₹{{ activeQuotePricingRates().customizationStartingFrom * 2
+              | number }})</div>
             <div class="deploy-card-desc">Bespoke business logic, custom reports &amp; field extensions.</div>
           </label>
         </div>
@@ -2525,7 +2636,8 @@
         <div class="addons-selection-grid">
           @for (addon of availableAddons(); track addon.id) {
           <label [attr.for]="'addon-' + addon.id" class="addon-card-tile" [class.active]="addon.checked">
-            <input [id]="'addon-' + addon.id" [name]="'addon-' + addon.id" type="checkbox" [checked]="addon.checked" (change)="toggleAddon(addon.id)" />
+            <input [id]="'addon-' + addon.id" [name]="'addon-' + addon.id" type="checkbox" [checked]="addon.checked"
+              (change)="toggleAddon(addon.id)" />
             <div class="addon-info">
               <div class="addon-name">{{ addon.name }}</div>
               <div class="addon-cost">+ ₹{{ addon.price | number }}</div>
@@ -2544,26 +2656,32 @@
         </div>
 
         <label for="quoteHostingDomain" class="addon-card-tile mb-3" [class.active]="quoteIncludeHostingDomain()">
-          <input id="quoteHostingDomain" name="quoteHostingDomain" type="checkbox" [checked]="quoteIncludeHostingDomain()" (change)="quoteIncludeHostingDomain.set(!quoteIncludeHostingDomain())" />
+          <input id="quoteHostingDomain" name="quoteHostingDomain" type="checkbox"
+            [checked]="quoteIncludeHostingDomain()"
+            (change)="quoteIncludeHostingDomain.set(!quoteIncludeHostingDomain())" />
           <div class="addon-info">
-            <div class="addon-name">Include Domain (.in/.com) + SSL Certificate + Cloud App &amp; SQL Server Space (Year 1)</div>
+            <div class="addon-name">Include Domain (.in/.com) + SSL Certificate + Cloud App &amp; SQL Server Space (Year
+              1)</div>
             <div class="addon-cost">+ ₹{{ activeQuotePricingRates().hostingDomainAnnual | number }} / year</div>
           </div>
         </label>
 
         <div class="deployment-cards-grid">
           <label for="amc-none" class="deploy-card" [class.active]="quoteMaintenancePlan() === 'None'">
-            <input id="amc-none" type="radio" name="amcPlan" value="None" [ngModel]="quoteMaintenancePlan()" (ngModelChange)="quoteMaintenancePlan.set($event)" />
+            <input id="amc-none" type="radio" name="amcPlan" value="None" [ngModel]="quoteMaintenancePlan()"
+              (ngModelChange)="quoteMaintenancePlan.set($event)" />
             <div class="deploy-card-title">Self-Managed (₹0)</div>
             <div class="deploy-card-desc">30-day warranty included; pay per support ticket later.</div>
           </label>
           <label for="amc-monthly" class="deploy-card" [class.active]="quoteMaintenancePlan() === 'Monthly AMC'">
-            <input id="amc-monthly" type="radio" name="amcPlan" value="Monthly AMC" [ngModel]="quoteMaintenancePlan()" (ngModelChange)="quoteMaintenancePlan.set($event)" />
+            <input id="amc-monthly" type="radio" name="amcPlan" value="Monthly AMC" [ngModel]="quoteMaintenancePlan()"
+              (ngModelChange)="quoteMaintenancePlan.set($event)" />
             <div class="deploy-card-title">Monthly AMC (+₹{{ activeQuotePricingRates().monthlyAmc | number }}/mo)</div>
             <div class="deploy-card-desc">Security patches, DB health check &amp; priority phone support.</div>
           </label>
           <label for="amc-annual" class="deploy-card" [class.active]="quoteMaintenancePlan() === 'Annual AMC'">
-            <input id="amc-annual" type="radio" name="amcPlan" value="Annual AMC" [ngModel]="quoteMaintenancePlan()" (ngModelChange)="quoteMaintenancePlan.set($event)" />
+            <input id="amc-annual" type="radio" name="amcPlan" value="Annual AMC" [ngModel]="quoteMaintenancePlan()"
+              (ngModelChange)="quoteMaintenancePlan.set($event)" />
             <div class="deploy-card-title">Annual AMC (+₹{{ activeQuotePricingRates().annualAmc | number }}/yr)</div>
             <div class="deploy-card-desc">Full 12-month SLA, automated backups, GST updates &amp; saves 2 months.</div>
           </label>
@@ -2586,7 +2704,8 @@
 
           <!-- Price Display -->
           <div class="quote-price-box mt-4">
-            <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Complete Year-1 Investment Scope:</div>
+            <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Complete Year-1 Investment Scope:
+            </div>
             <div class="quote-price-range">
               ₹{{ liveCalculatedQuote().min | number }} – ₹{{ liveCalculatedQuote().max | number }}
             </div>
@@ -2632,8 +2751,8 @@
                   class="text-rose-400">*</span></label>
               <div class="input-icon-wrapper">
                 <span class="input-icon">👤</span>
-                <input id="quoteClientName" name="quoteClientName" type="text" autocomplete="name" class="form-control text-xs" [(ngModel)]="quoteClientName"
-                  placeholder="e.g. Subhash Dutta" />
+                <input id="quoteClientName" name="quoteClientName" type="text" autocomplete="name"
+                  class="form-control text-xs" [(ngModel)]="quoteClientName" placeholder="e.g. Subhash Dutta" />
               </div>
             </div>
 
@@ -2642,7 +2761,8 @@
                   class="text-rose-400">*</span></label>
               <div class="input-icon-wrapper">
                 <span class="input-icon">🏢</span>
-                <input id="quoteBusinessName" name="quoteBusinessName" type="text" autocomplete="organization" class="form-control text-xs" [(ngModel)]="quoteBusinessName"
+                <input id="quoteBusinessName" name="quoteBusinessName" type="text" autocomplete="organization"
+                  class="form-control text-xs" [(ngModel)]="quoteBusinessName"
                   placeholder="e.g. Dutta Departmental Store" />
               </div>
             </div>
@@ -2653,22 +2773,23 @@
                     class="text-rose-400">*</span></label>
                 <div class="input-icon-wrapper">
                   <span class="input-icon">📱</span>
-                  <input id="quoteMobile" name="quoteMobile" type="text" autocomplete="tel" class="form-control text-xs" [(ngModel)]="quoteMobile"
-                    placeholder="e.g. 9830554433" />
+                  <input id="quoteMobile" name="quoteMobile" type="text" autocomplete="tel" class="form-control text-xs"
+                    [(ngModel)]="quoteMobile" placeholder="e.g. 9830554433" />
                 </div>
               </div>
               <div>
                 <label for="quoteEmail" class="text-xs font-semibold text-slate-400">Email Address</label>
                 <div class="input-icon-wrapper">
                   <span class="input-icon">✉️</span>
-                  <input id="quoteEmail" name="quoteEmail" type="email" autocomplete="email" class="form-control text-xs" [(ngModel)]="quoteEmail"
-                    placeholder="e.g. subhash@gmail.com" />
+                  <input id="quoteEmail" name="quoteEmail" type="email" autocomplete="email"
+                    class="form-control text-xs" [(ngModel)]="quoteEmail" placeholder="e.g. subhash@gmail.com" />
                 </div>
               </div>
             </div>
 
             <div class="form-group mb-3">
-              <label for="quoteNotes" class="text-xs font-semibold text-slate-400">Specific Requirements / Hardware Setup</label>
+              <label for="quoteNotes" class="text-xs font-semibold text-slate-400">Specific Requirements / Hardware
+                Setup</label>
               <textarea id="quoteNotes" name="quoteNotes" class="form-control text-xs" [(ngModel)]="quoteNotes"
                 placeholder="Need barcode scanner setup with 2 thermal receipt printers and GST invoice export..."></textarea>
             </div>
@@ -2923,33 +3044,36 @@
               <label for="contactName" class="form-label">Full Name <span class="required-dot">*</span></label>
               <div class="input-icon-wrapper">
                 <span class="input-icon">👤</span>
-                <input id="contactName" name="contactName" type="text" autocomplete="name" class="form-control" [(ngModel)]="contactName" placeholder="e.g. Ramesh Chandra" />
+                <input id="contactName" name="contactName" type="text" autocomplete="name" class="form-control"
+                  [(ngModel)]="contactName" placeholder="e.g. Ramesh Chandra" />
               </div>
             </div>
             <div class="form-group">
               <label for="contactBusiness" class="form-label">Business / Shop Name</label>
               <div class="input-icon-wrapper">
                 <span class="input-icon">🏢</span>
-                <input id="contactBusiness" name="contactBusiness" type="text" autocomplete="organization" class="form-control" [(ngModel)]="contactBusiness"
-                  placeholder="e.g. Royal Sweets & Grocery" />
+                <input id="contactBusiness" name="contactBusiness" type="text" autocomplete="organization"
+                  class="form-control" [(ngModel)]="contactBusiness" placeholder="e.g. Royal Sweets & Grocery" />
               </div>
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="form-group">
-              <label for="contactMobile" class="form-label">WhatsApp / Mobile Number <span class="required-dot">*</span></label>
+              <label for="contactMobile" class="form-label">WhatsApp / Mobile Number <span
+                  class="required-dot">*</span></label>
               <div class="input-icon-wrapper">
                 <span class="input-icon">📱</span>
-                <input id="contactMobile" name="contactMobile" type="tel" autocomplete="tel" class="form-control" [(ngModel)]="contactMobile" placeholder="e.g. 9830123456" />
+                <input id="contactMobile" name="contactMobile" type="tel" autocomplete="tel" class="form-control"
+                  [(ngModel)]="contactMobile" placeholder="e.g. 9830123456" />
               </div>
             </div>
             <div class="form-group">
               <label for="contactEmail" class="form-label">Email Address</label>
               <div class="input-icon-wrapper">
                 <span class="input-icon">✉️</span>
-                <input id="contactEmail" name="contactEmail" type="email" autocomplete="email" class="form-control" [(ngModel)]="contactEmail"
-                  placeholder="e.g. contact@business.com" />
+                <input id="contactEmail" name="contactEmail" type="email" autocomplete="email" class="form-control"
+                  [(ngModel)]="contactEmail" placeholder="e.g. contact@business.com" />
               </div>
             </div>
           </div>
@@ -2968,7 +3092,8 @@
             </div>
             <div class="form-group">
               <label for="contactRequirementType" class="form-label">Requirement Type:</label>
-              <select id="contactRequirementType" name="contactRequirementType" class="form-control" [(ngModel)]="contactRequirementType">
+              <select id="contactRequirementType" name="contactRequirementType" class="form-control"
+                [(ngModel)]="contactRequirementType">
                 <option value="Ready Standard Product">Standard Ready-to-Use Software</option>
                 <option value="Custom Modifications">Standard Software + Custom Modifications</option>
                 <option value="Brand New Development">Brand New Custom Development</option>
@@ -3085,7 +3210,8 @@
           </div>
           <div class="flex items-center gap-1.5">
             <span class="badge badge-indigo text-xs">{{ inq.interestedAppCode || 'General' }}</span>
-            <button class="text-rose-500 font-bold text-xs px-1" (click)="bizService.deleteInquiry(inq.id!)" title="Delete Inquiry">✕</button>
+            <button class="text-rose-500 font-bold text-xs px-1" (click)="bizService.deleteInquiry(inq.id!)"
+              title="Delete Inquiry">✕</button>
           </div>
         </div>
         <div class="text-xs text-slate-600 mt-2">
@@ -3110,8 +3236,10 @@
             <div class="text-xs font-bold text-slate-800">{{ q.businessName }} ({{ q.clientName }})</div>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="badge badge-emerald text-xs">₹{{ q.estimatedMinCost | number }} - ₹{{ q.estimatedMaxCost | number }}</span>
-            <button class="text-rose-500 font-bold text-xs px-1" (click)="bizService.deleteQuote(q.referenceNumber)" title="Delete Quote">✕</button>
+            <span class="badge badge-emerald text-xs">₹{{ q.estimatedMinCost | number }} - ₹{{ q.estimatedMaxCost |
+              number }}</span>
+            <button class="text-rose-500 font-bold text-xs px-1" (click)="bizService.deleteQuote(q.referenceNumber)"
+              title="Delete Quote">✕</button>
           </div>
         </div>
         <div class="text-xs text-slate-500 mt-1">
@@ -3145,9 +3273,12 @@
     <div class="footer-links-col">
       <div class="footer-heading">Flagship &amp; Live Apps</div>
       <div class="footer-links">
-        <a href="https://billing-sw.vercel.app/landing" target="_blank" rel="noopener noreferrer">BillEase Pro Live ↗</a>
-        <a href="https://shree-jewellers-amber.vercel.app/" target="_blank" rel="noopener noreferrer">ShreeJewellers Live ↗</a>
-        <a href="https://mobileshop-web.vercel.app/home" target="_blank" rel="noopener noreferrer">MobileHub Pro Live ↗</a>
+        <a href="https://billing-sw.vercel.app/landing" target="_blank" rel="noopener noreferrer">BillEase Pro Live
+          ↗</a>
+        <a href="https://shree-jewellers-amber.vercel.app/" target="_blank" rel="noopener noreferrer">ShreeJewellers
+          Live ↗</a>
+        <a href="https://mobileshop-web.vercel.app/home" target="_blank" rel="noopener noreferrer">MobileHub Pro Live
+          ↗</a>
         <a href="https://edu-app-henna.vercel.app/" target="_blank" rel="noopener noreferrer">EduManage Pro Live ↗</a>
         <a (click)="setSimulatorTab('PHARMASHOP'); scrollTo('simulators')">PharmaShop Demo</a>
       </div>
@@ -4495,7 +4626,8 @@
                 <td class="font-mono text-center text-emerald-800">{{ item.exp }}</td>
                 <td class="font-mono text-center">{{ item.rack }}</td>
                 <td class="text-center font-bold">{{ item.qty }} {{ item.packMode === 'Strip' ? 'Str' : 'Tab' }}</td>
-                <td class="text-right font-mono">₹{{ (item.packMode === 'Strip' ? item.stripMrp : item.stripMrp / item.unitsPerStrip).toFixed(2) }}</td>
+                <td class="text-right font-mono">₹{{ (item.packMode === 'Strip' ? item.stripMrp : item.stripMrp /
+                  item.unitsPerStrip).toFixed(2) }}</td>
                 <td class="text-right font-mono font-bold">₹{{ getPharmaLinePrice(item).toFixed(2) }}</td>
               </tr>
               }

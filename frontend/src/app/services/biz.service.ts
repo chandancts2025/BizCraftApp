@@ -276,7 +276,6 @@ export class BizService {
   constructor() {
     this.loadFromStorage();
     this.checkApiHealth();
-    this.syncFromBackendApi();
   }
 
   private checkApiHealth(): void {
@@ -302,74 +301,7 @@ export class BizService {
     }
   }
 
-  private syncFromBackendApi(): void {
-    this.http.get<any[]>(`${this.apiUrl}/inquiries`).subscribe({
-      next: (apiList) => {
-        if (!Array.isArray(apiList) || apiList.length === 0) return;
-        const localIds = new Set(this.inquiries().map(i => i.id));
-        const merged = [
-          ...this.inquiries(),
-          ...apiList
-            .filter(a => a.id && !localIds.has(a.id))
-            .map(a => ({
-              id: a.id,
-              fullName: a.fullName,
-              businessName: a.businessName,
-              email: a.email,
-              mobile: a.mobile,
-              cityState: a.cityState,
-              interestedAppCode: a.interestedAppCode,
-              requirementType: a.requirementType,
-              messageDetails: a.messageDetails,
-              preferredContactMethod: a.preferredContactMethod,
-              submittedAt: a.submittedAt ? new Date(a.submittedAt).toLocaleString() : ''
-            }))
-        ];
-        this.inquiries.set(merged);
-        try { localStorage.setItem('bizcraft_inquiries', JSON.stringify(merged)); } catch {}
-      },
-      error: () => {}
-    });
-
-    this.http.get<any[]>(`${this.apiUrl}/quotes`).subscribe({
-      next: (apiQuotes) => {
-        if (!Array.isArray(apiQuotes) || apiQuotes.length === 0) return;
-        const localRefs = new Set(this.quotes().map(q => q.referenceNumber));
-        const merged: QuoteConfiguration[] = [
-          ...this.quotes(),
-          ...apiQuotes
-            .filter(q => q.referenceNumber && !localRefs.has(q.referenceNumber))
-            .map(q => ({
-              id: 'Q-' + q.referenceNumber,
-              referenceNumber: q.referenceNumber,
-              clientName: q.clientName || 'Client',
-              businessName: q.businessName || 'Business',
-              mobile: q.mobile || '',
-              email: q.email || '',
-              baseAppCode: q.baseAppCode || 'BILLEASE',
-              deploymentType: q.deploymentType || 'Cloud SaaS',
-              counters: q.counters || 1,
-              branches: q.branches || 1,
-              extraStaticPages: 0,
-              extraDynamicPages: 0,
-              customizationTier: 'UI & Invoice Branding' as const,
-              includeHostingDomain: true,
-              maintenancePlan: 'Annual AMC' as const,
-              selectedAddons: q.selectedAddons || [],
-              estimatedMinCost: q.estimatedMinCost || 0,
-              estimatedMaxCost: q.estimatedMaxCost || 0,
-              estimatedWeeks: q.estimatedWeeks || 2,
-              generatedAt: q.generatedAt ? new Date(q.generatedAt).toLocaleDateString() : ''
-            }))
-        ];
-        this.quotes.set(merged);
-        try { localStorage.setItem('bizcraft_quotes', JSON.stringify(merged)); } catch {}
-      },
-      error: () => {}
-    });
-  }
-
-  // Save Inquiry (Zero-DB: localStorage + Backend JSON Store)
+  // Save Inquiry (Zero-DB: localStorage + Backend API)
   submitInquiry(inquiry: Omit<ClientInquiry, 'id' | 'submittedAt'>): ClientInquiry {
     const newInquiry: ClientInquiry = {
       ...inquiry,
@@ -391,18 +323,17 @@ export class BizService {
     return newInquiry;
   }
 
+  // Client-session storage: never exposes shared server leads/quotes to public visitors.
   deleteInquiry(id: string): void {
     const updated = this.inquiries().filter(i => i.id !== id);
     this.inquiries.set(updated);
     try { localStorage.setItem('bizcraft_inquiries', JSON.stringify(updated)); } catch {}
-    this.http.delete(`${this.apiUrl}/inquiries/${encodeURIComponent(id)}`).subscribe({ error: () => {} });
   }
 
   deleteQuote(refNo: string): void {
     const updated = this.quotes().filter(q => q.referenceNumber !== refNo);
     this.quotes.set(updated);
     try { localStorage.setItem('bizcraft_quotes', JSON.stringify(updated)); } catch {}
-    this.http.delete(`${this.apiUrl}/quotes/${encodeURIComponent(refNo)}`).subscribe({ error: () => {} });
   }
 
   // Calculate & Save Custom Quote (Full TCO: App + Scale + Pages + Custom + Hosting/Domain + AMC)
