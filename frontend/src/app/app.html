@@ -91,17 +91,6 @@
 
     <!-- Header Actions -->
     <div class="header-actions">
-      <!-- Google SERP & SEO Inspector Trigger -->
-      <button class="btn btn-secondary btn-sm seo-preview-btn" (click)="openSeoModal()"
-        title="Inspect Google Search Engine Ranking & Rich Snippets">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <span class="hidden-mobile">Google SERP</span>
-        <span class="badge badge-emerald text-xs">SEO</span>
-      </button>
-
       <button class="btn btn-whatsapp btn-sm header-cta" (click)="openWhatsApp()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
           <path
@@ -169,9 +158,6 @@
       <span class="mobile-nav-icon">✉️</span> Contact & Consultation
     </button>
     <div class="mobile-nav-footer flex flex-col gap-2">
-      <button class="btn btn-secondary w-full" (click)="openSeoModal(); closeMobileMenu()">
-        🔍 Google SERP Preview & SEO Inspector
-      </button>
       <button class="btn btn-whatsapp w-full" (click)="openWhatsApp(); closeMobileMenu()">
         Direct Chat on WhatsApp (+91 9851632391)
       </button>
@@ -193,7 +179,7 @@
       <li class="breadcrumb-item active" aria-current="page">{{ activeSimulatorTab() }} Active</li>
     </ol>
     <div class="breadcrumb-right">
-      <span class="seo-meta-indicator">📍 Newtown, Kolkata • Schema.org Verified</span>
+      <span class="seo-meta-indicator">📍 Newtown, Kolkata • Live Demo Studio</span>
     </div>
   </div>
 </nav>
@@ -2918,13 +2904,12 @@
   </div>
 </section>
 
-<!-- FREQUENTLY ASKED QUESTIONS & KNOWLEDGE BASE SECTION (SCHEMA.ORG COMPLIANT) -->
+<!-- FREQUENTLY ASKED QUESTIONS & KNOWLEDGE BASE SECTION -->
 <section id="faq" class="section-container bg-white border-t border-slate-200">
   <div class="container">
     <div class="section-header">
       <div class="flex items-center justify-center gap-2 mb-2">
-        <span class="badge badge-indigo">Google Search Knowledge Base</span>
-        <span class="badge badge-emerald">Schema.org FAQPage Validated</span>
+        <span class="badge badge-indigo">Knowledge Base &amp; Specs</span>
       </div>
       <h2 class="section-title">Frequently Asked Questions & Technical Specifications</h2>
       <p class="section-subtitle">
@@ -3164,7 +3149,7 @@
               <div class="info-block-icon">🔗</div>
               <div>
                 <div class="text-xs text-slate-400 mb-1">Professional LinkedIn:</div>
-                <a [href]="architect.linkedIn" target="_blank" class="linkedin-badge-btn"
+                <a [href]="architect.linkedIn" target="_blank" rel="noopener noreferrer" class="linkedin-badge-btn"
                   title="View Chandan Kr Mandal on LinkedIn">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                     <path
@@ -3285,17 +3270,14 @@
     </div>
 
     <div class="footer-links-col">
-      <div class="footer-heading">Consultancy &amp; SEO Tools</div>
+      <div class="footer-heading">Consultancy &amp; Quick Links</div>
       <div class="footer-links">
         <a (click)="scrollTo('simulators')">Live Hands-on Demos</a>
         <a (click)="scrollTo('ai-advisor')">AI Solution Advisor</a>
         <a (click)="scrollTo('quote-builder')">Instant Quote Calculator</a>
         <a (click)="scrollTo('architect')">Architect Credentials</a>
         <a (click)="scrollTo('faq')">FAQ &amp; Knowledge Base</a>
-        <a (click)="openSeoModal()">Google SERP &amp; SEO Inspector</a>
-        <a href="sitemap.xml" target="_blank">XML Sitemap ↗</a>
-        <a href="robots.txt" target="_blank">Robots.txt ↗</a>
-        <a (click)="isLeadsDrawerOpen.set(true)">View Captured Inquiries</a>
+        <a (click)="isLeadsDrawerOpen.set(true)">View My Session Inquiries</a>
       </div>
     </div>
 
@@ -3306,7 +3288,7 @@
         <div>Email: chandankr.mandal87@gmail.com</div>
         <div>Address: 3B8-2D, Sanhita Township, Newtown, Kolkata - 700135, West Bengal</div>
         <div class="pt-2">
-          <a [href]="architect.linkedIn" target="_blank" class="footer-linkedin-link">
+          <a [href]="architect.linkedIn" target="_blank" rel="noopener noreferrer" class="footer-linkedin-link">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -3327,195 +3309,10 @@
       <span>•</span>
       <span>ASP.NET Core 8 Web API</span>
       <span>•</span>
-      <span>SQL Server 2022</span>
-      <span>•</span>
-      <span>Schema.org SEO Optimized</span>
+      <span>Zero-DB / Cloud Ready</span>
     </div>
   </div>
 </footer>
-
-<!-- GOOGLE SERP & SEO RICH SNIPPET INSPECTOR MODAL -->
-@if (isSeoModalOpen()) {
-<div class="drawer-overlay" (click)="closeSeoModal()">
-  <div class="modal-card-center" (click)="$event.stopPropagation()">
-    <div class="modal-header">
-      <div class="flex items-center gap-2">
-        <div class="google-g-badge">
-          <svg width="20" height="20" viewBox="0 0 24 24">
-            <path fill="#4285F4"
-              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-            <path fill="#34A853"
-              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z" />
-            <path fill="#FBBC05"
-              d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z" />
-            <path fill="#EA4335"
-              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
-          </svg>
-        </div>
-        <div>
-          <h3 class="text-base font-bold text-slate-900">Google Search Ranking &amp; Rich Snippets Inspector</h3>
-          <p class="text-xs text-slate-500">Live preview of how Googlebot indexes BizCraft Solutions &amp; displays
-            search results</p>
-        </div>
-      </div>
-      <button class="btn btn-secondary btn-sm" (click)="closeSeoModal()">✕</button>
-    </div>
-
-    <div class="modal-body-scroll">
-      <!-- Target Selector Chips -->
-      <div class="flex items-center gap-2 flex-wrap mb-4">
-        <span class="text-xs font-bold text-slate-600">Simulate Query For:</span>
-        <button class="seo-chip" [class.active]="seoPreviewTarget() === 'ALL'"
-          (click)="seoPreviewTarget.set('ALL')">Main Brand / Suite</button>
-        <button class="seo-chip" [class.active]="seoPreviewTarget() === 'BILLEASE'"
-          (click)="seoPreviewTarget.set('BILLEASE')">BillEase Pro (POS)</button>
-        <button class="seo-chip" [class.active]="seoPreviewTarget() === 'SHREEJEWEL'"
-          (click)="seoPreviewTarget.set('SHREEJEWEL')">ShreeJewellers (HUID)</button>
-        <button class="seo-chip" [class.active]="seoPreviewTarget() === 'MOBILEHUB'"
-          (click)="seoPreviewTarget.set('MOBILEHUB')">MobileHub Pro</button>
-        <button class="seo-chip" [class.active]="seoPreviewTarget() === 'EDUMANAGE'"
-          (click)="seoPreviewTarget.set('EDUMANAGE')">EduManage Pro</button>
-        <button class="seo-chip" [class.active]="seoPreviewTarget() === 'PHARMASHOP'"
-          (click)="seoPreviewTarget.set('PHARMASHOP')">PharmaShop</button>
-      </div>
-
-      <!-- Simulated Google SERP Card -->
-      <div class="google-serp-card">
-        <!-- Google URL Header -->
-        <div class="serp-url-row">
-          <div class="serp-favicon">⚡</div>
-          <div class="serp-url-info">
-            <span class="serp-site-name">BizCraft Solutions</span>
-            <span class="serp-url-path">https://bizcraftsolutions.com @if (seoPreviewTarget() !== 'ALL') { ›
-              #simulators?app={{ seoPreviewTarget() }} }</span>
-          </div>
-          <span class="serp-more-dots">⋮</span>
-        </div>
-
-        <!-- Title -->
-        <h4 class="serp-title">
-          @if (seoPreviewTarget() === 'ALL') {
-          BizCraft Solutions | Custom Business Software, POS &amp; ERP Development by Chandan Kr Mandal
-          } @else if (seoPreviewTarget() === 'BILLEASE') {
-          BillEase Pro | High-Speed Retail POS &amp; GST Billing Software — BizCraft Solutions
-          } @else if (seoPreviewTarget() === 'SHREEJEWEL') {
-          ShreeJewellers ERP | Jewelry, Bullion &amp; Mandatory BIS 6-Digit HUID Software — BizCraft Solutions
-          } @else if (seoPreviewTarget() === 'MOBILEHUB') {
-          MobileHub Pro | Mobile Retail &amp; Repair Service Desk Management — BizCraft Solutions
-          } @else if (seoPreviewTarget() === 'EDUMANAGE') {
-          EduManage Pro | School, College &amp; Coaching Institute ERP — BizCraft Solutions
-          } @else if (seoPreviewTarget() === 'PHARMASHOP') {
-          PharmaShop | Pharmacy ERP, Expiry Alerts &amp; Generic Salt Finder — BizCraft Solutions
-          }
-        </h4>
-
-        <!-- Rich Snippet Meta Line (Rating, Reviews, Price) -->
-        <div class="serp-snippet-rating">
-          <span class="rating-stars">★★★★★</span>
-          <span class="rating-val">4.9</span>
-          <span class="rating-count">(240 reviews)</span>
-          <span class="sep">•</span>
-          <span class="stock-badge">In stock</span>
-          <span class="sep">•</span>
-          <span class="price-badge">₹34,999 - ₹79,999</span>
-          <span class="sep">•</span>
-          <span class="location-badge">📍 Newtown, Kolkata, WB</span>
-        </div>
-
-        <!-- Snippet Description -->
-        <p class="serp-description">
-          @if (seoPreviewTarget() === 'ALL') {
-          Explore turnkey enterprise applications: BillEase Pro POS, ShreeJewellers ERP with BIS HUID, MobileHub Pro,
-          EduManage Pro, and PharmaShop. Custom software engineering and instant quotes by Chandan Kr Mandal (11+ Years
-          Tech Lead).
-          } @else if (seoPreviewTarget() === 'BILLEASE') {
-          Experience BillEase Pro live: 58mm/80mm thermal receipt printing, barcode scanner integration, GST
-          calculation, and cash drawer management for supermarkets and retail stores.
-          } @else if (seoPreviewTarget() === 'SHREEJEWEL') {
-          Live jewelry software demo: 24K/22K bullion rate pricing, gross/net/fine weight calculator, stone deductions,
-          and mandatory BIS 6-digit HUID compliance.
-          } @else if (seoPreviewTarget() === 'MOBILEHUB') {
-          Test MobileHub Pro live: Dual IMEI warranty tracking, technician job-sheet workflow, spare parts inventory,
-          and technician commission tracking.
-          } @else if (seoPreviewTarget() === 'EDUMANAGE') {
-          Interactive demo for EduManage Pro: Student admissions, fee installment collection, automated receipt
-          generation, attendance, and parent communication.
-          } @else if (seoPreviewTarget() === 'PHARMASHOP') {
-          Try PharmaShop live: Batch &amp; expiry matrix alerts, Schedule H/H1 drug compliance, doctor prescription
-          records, and generic salt substitute finder.
-          }
-        </p>
-
-        <!-- Sitelinks Row -->
-        <div class="serp-sitelinks-grid">
-          <div class="serp-sitelink-item">
-            <span class="sitelink-title">Live Demos &amp; Simulators</span>
-            <span class="sitelink-desc">Test real POS &amp; jewelry billing in browser</span>
-          </div>
-          <div class="serp-sitelink-item">
-            <span class="sitelink-title">Instant Quote Calculator</span>
-            <span class="sitelink-desc">Ballpark cost &amp; weekly timeline estimation</span>
-          </div>
-          <div class="serp-sitelink-item">
-            <span class="sitelink-title">Lead Architect Chandan Kr Mandal</span>
-            <span class="sitelink-desc">11+ Years Tech Lead at Cognizant, Kolkata</span>
-          </div>
-          <div class="serp-sitelink-item">
-            <span class="sitelink-title">FAQ &amp; Knowledge Base</span>
-            <span class="sitelink-desc">HUID, thermal printing &amp; source code licensing</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SEO Technical Audit Scorecard -->
-      <div class="seo-audit-card mt-4">
-        <div class="audit-header">
-          <div class="font-bold text-slate-800 text-sm">Google SEO Optimization Scorecard</div>
-          <span class="badge badge-emerald font-mono">100/100 AUDIT PASSED</span>
-        </div>
-        <div class="audit-items-grid">
-          <div class="audit-item">
-            <span class="audit-check">✓</span>
-            <div>
-              <strong>Schema.org JSON-LD:</strong>
-              <p>Validated ProfessionalService, SoftwareApplication, FAQPage &amp; BreadcrumbList</p>
-            </div>
-          </div>
-          <div class="audit-item">
-            <span class="audit-check">✓</span>
-            <div>
-              <strong>Local Geo Tags:</strong>
-              <p>IN-WB / Kolkata (22.5855, 88.4727) for high-intent local business ranking</p>
-            </div>
-          </div>
-          <div class="audit-item">
-            <span class="audit-check">✓</span>
-            <div>
-              <strong>Open Graph &amp; Social:</strong>
-              <p>1200x630 vector preview banner for LinkedIn, WhatsApp &amp; Facebook</p>
-            </div>
-          </div>
-          <div class="audit-item">
-            <span class="audit-check">✓</span>
-            <div>
-              <strong>Crawling Directives:</strong>
-              <p>Active /robots.txt &amp; /sitemap.xml with 12 indexed priority routes</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-footer flex items-center justify-between gap-3">
-      <div class="flex gap-2">
-        <a href="sitemap.xml" target="_blank" class="btn btn-secondary btn-sm">View sitemap.xml ↗</a>
-        <a href="robots.txt" target="_blank" class="btn btn-secondary btn-sm">View robots.txt ↗</a>
-      </div>
-      <button class="btn btn-primary btn-sm" (click)="closeSeoModal()">Close Inspector</button>
-    </div>
-  </div>
-</div>
-}
 
 <!-- BIS HALLMARKING VERIFICATION CERTIFICATE MODAL -->
 @if (bisVerificationModalOpen()) {
